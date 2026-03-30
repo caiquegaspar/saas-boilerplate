@@ -1,0 +1,14 @@
+{
+  "name": "nexus",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose up -d && concurrently --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,magenta\" \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\"",
+    "dev:stop": "docker compose down",
+    "db": "docker compose up -d",
+    "db:stop": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

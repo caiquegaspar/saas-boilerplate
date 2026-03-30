@@ -1,0 +1,99 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Creator {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  niche          String?
+  audience       Int?
+  platform       String?
+  currentRevenue String?  @map("current_revenue")
+  monetization   String[]
+  availability   String?
+  goal           String?
+  commitment     String?
+  refCode        String   @unique @map("ref_code")
+  status         String   @default("pending")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  events      Event[]
+  conversions Conversion[]
+  campaigns   Campaign[]
+
+  @@map("creators")
+}
+
+model Campaign {
+  id        String   @id @default(uuid())
+  creatorId String   @map("creator_id")
+  name      String
+  slug      String   @unique
+  niche     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  creator     Creator      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  events      Event[]
+  conversions Conversion[]
+
+  @@map("campaigns")
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  creatorId   String?  @map("creator_id")
+  campaignId  String?  @map("campaign_id")
+  eventType   String   @map("event_type")
+  utmSource   String?  @map("utm_source")
+  utmMedium   String?  @map("utm_medium")
+  utmCampaign String?  @map("utm_campaign")
+  utmContent  String?  @map("utm_content")
+  utmTerm     String?  @map("utm_term")
+  origin      String?
+  ipHash      String?  @map("ip_hash")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  creator  Creator?  @relation(fields: [creatorId], references: [id], onDelete: SetNull)
+  campaign Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([creatorId])
+  @@index([campaignId])
+  @@index([eventType])
+  @@index([createdAt])
+  @@index([utmSource])
+  @@map("events")
+}
+
+model Conversion {
+  id         String   @id @default(uuid())
+  creatorId  String?  @map("creator_id")
+  campaignId String?  @map("campaign_id")
+  value      Decimal? @db.Decimal(10, 2)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  creator  Creator?  @relation(fields: [creatorId], references: [id], onDelete: SetNull)
+  campaign Campaign? @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([creatorId])
+  @@map("conversions")
+}
+
+model LandingConfig {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  content   Json
+  published Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("landing_configs")
+}
