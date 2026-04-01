@@ -4,136 +4,70 @@
 
 O **NEXUS** não é apenas uma landing page — é um ecossistema orientado a dados projetado para capturar comportamento, rastrear origens de tráfego com precisão (UTMs e Ref Codes) e identificar padrões de conversão. Construído sob uma arquitetura de Monorepo, ele divide responsabilidades claras entre um _Frontend reativo_ e um _Backend robusto de ingestão de eventos_.
 
+📚 **Para um mergulho profundo nas decisões técnicas e estruturais, consulte nosso[Manual de Arquitetura](./ARQUITETURA.md).**
+
 ---
 
 ## 💻 Tech Stack
 
 A stack foi escolhida com foco em **Type-Safety de ponta a ponta**, performance e escalabilidade.
 
-### 🌐 Frontend (SPA)
-
-- **Framework:** Vue 3 (Composition API) + Vite
-- **Linguagem:** TypeScript (Strict Mode)
-- **Gerenciamento de Estado:** Pinia
-- **Roteamento:** Vue Router
-- **Estilização:** Tailwind CSS v4
-- **Validação:** VeeValidate + Zod
-
-### ⚙️ Backend (API REST)
-
-- **Framework:** NestJS (v11)
-- **Linguagem:** TypeScript (Strict Mode)
-- **ORM:** Prisma (v7+) com Adapter Nativo (pg)
-- **Autenticação:** Passport + JWT
-- **Validação:** class-validator & class-transformer
-
-### 🗄️ Dados & Infraestrutura
-
-- **Banco de Dados:** PostgreSQL 16
-- **Gerenciador de Pacotes:** pnpm (Workspaces / Monorepo)
-- **Containerização:** Docker & Docker Compose
-- **Web Server / Proxy:** Nginx
-- **CI/CD:** GitHub Actions
+- **Frontend:** Vue 3 (Composition API) + Vite + Pinia + Tailwind CSS v4
+- **Backend:** NestJS (v11) + Prisma ORM (v7+) + JWT Auth
+- **Infraestrutura:** PostgreSQL 16 + pnpm Workspaces + Docker & Docker Compose
 
 ---
 
-## 🧩 Arquitetura do Sistema
+## 🛠️ Quick Start (Setup Local)
 
-O projeto utiliza a abordagem de **Monorepo** gerenciado pelo `pnpm-workspace`, permitindo compartilhamento de linting, tipagens e ferramentas entre as camadas, mantendo o controle de dependências isolado onde necessário.
+A arquitetura do projeto permite que você rode todo o ecossistema a partir da raiz, sem precisar navegar entre as pastas.
 
-```text
-nexus/
-├── frontend/           # Aplicação Client-side (UI, SPA, Formulários)
-├── backend/            # API, Regras de Negócio, Autenticação e Prisma ORM
-├── docker-compose.yml  # Orquestração do banco de dados (Dev) e serviços
-└── pnpm-workspace.yaml # Configuração do ecossistema Monorepo
-```
-
-### Principais Domínios (Módulos)
-
-1. **🚦 Engine de Tracking (Analytics)**
-   - Captura automática de UTMs e Ref Codes.
-   - Eventos rastreados em funil: `view` ➡️ `form_start` ➡️ `conversion`.
-   - Conformidade com LGPD/GDPR: Deduplicação de visualizações usando Hash SHA-256 de IPs (sem armazenamento de PII).
-2. **📝 Headless CMS (Landing Page)**
-   - Motor de renderização JSON determinístico.
-   - Ativação/desativação de blocos (Hero, Social Proof, etc.) sem necessidade de novos deploys.
-3. **📋 Funil de Conversão (Formulário)**
-   - Formulário multi-etapas reativo.
-   - Persistência progressiva de sessão (evita perda de dados em reloads/mobile).
-4. **📊 Admin Dashboard**
-   - Agregação de KPIs em tempo real.
-   - Visão de performance isolada por _Creator_.
-
----
-
-## 🛠️ Setup Local (Ambiente de Desenvolvimento)
-
-### Pré-requisitos
-
-Certifique-se de ter instalado em sua máquina:
+### 1. Pré-requisitos
 
 - **Node.js** (v20 LTS ou superior)
 - **pnpm** (v9 ou superior)
-- **Docker** e **Docker Compose**
+- **Docker** rodando na máquina
 
-### 1. Clonando e Instalando
+### 2. Instalação e Variáveis de Ambiente
 
-Na raiz do projeto, instale todas as dependências do Monorepo em um único comando:
+Clone o repositório, instale as dependências e configure os ambientes:
 
 ```bash
-git clone https://github.com/SUA_ORG/nexus.git
+git clone https://github.com/Nexus-Platform-Project/nexus.git
 cd nexus
+
+# Instala todas as dependências do monorepo
 pnpm install
+
+# Cria os arquivos de configuração local
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 ```
 
-### 2. Variáveis de Ambiente
+### 3. Subindo o Banco de Dados
 
-Copie os arquivos de exemplo para criar suas variáveis locais:
-
-- **Backend:** `cp backend/.env.example backend/.env`
-- **Frontend:** `cp frontend/.env.example frontend/.env` _(se aplicável)_
-
-### 3. Subindo a Infraestrutura (Banco de Dados)
-
-Inicie o container do PostgreSQL em background:
+Ligue o container do PostgreSQL e rode as migrações/seeds do Prisma com os comandos automatizados:
 
 ```bash
-docker-compose up -d postgres
+pnpm run db          # Inicia o Docker em background
+pnpm run db:migrate  # Cria as tabelas do banco
+pnpm run db:seed     # Popula o banco com dados de teste
 ```
 
-### 4. Configurando o Banco de Dados (Prisma)
+### 4. Executando a Aplicação
 
-Com o banco rodando, execute as migrações e popule o banco com dados iniciais (Seed):
-
-```bash
-cd backend
-pnpm dlx prisma generate
-pnpm dlx prisma migrate dev --name init
-pnpm dlx prisma db seed
-cd ..
-```
-
-### 5. Executando a Aplicação
-
-Abra dois terminais na raiz do projeto (`nexus/`) para rodar os serviços simultaneamente, ou navegue para cada pasta:
-
-**Terminal 1 (Backend):**
+Inicie o Frontend e o Backend simultaneamente com um único comando:
 
 ```bash
-cd backend
-pnpm run start:dev
-# A API estará disponível em http://localhost:3000
-# Documentação Swagger em http://localhost:3000/api
-```
-
-**Terminal 2 (Frontend):**
-
-```bash
-cd frontend
 pnpm run dev
-# A aplicação web estará disponível em http://localhost:5173
 ```
+
+✅ **Tudo pronto!**
+
+- **Frontend (App):** `http://localhost:5173`
+- **Backend (API):** `http://localhost:3000/api`
+- **Swagger (Docs):** `http://localhost:3000/api/docs`
+- **Prisma Studio (Ver o Banco):** `pnpm run db:studio` (em um novo terminal)
 
 ---
 
@@ -146,13 +80,14 @@ pnpm run dev
 
 ---
 
-## 🚀 Próximos Passos (Roadmap)
+## 🚀 Roadmap de Desenvolvimento
 
--[ ] Implementação do Dashboard individual para o Creator.
+-[x] Fase 1: Base Técnica, Infraestrutura e Monorepo.
 
-- [ ] Exportação de relatórios analíticos em CSV/XLSX.
-- [ ] Testes End-to-End (E2E) em rotas críticas de conversão.
-- [ ] Otimização de pipeline CI/CD para automação de testes no GitHub Actions.
+- [ ] Fase 2: Sistema de conteúdo editável (CMS leve).
+- [ ] Fase 3: Formulário multi-etapas dinâmico.
+- [ ] Fase 4: Engine de Tracking.
+- [ ] Fase 5: Admin Dashboard.
 
 ---
 

@@ -6,7 +6,10 @@
     "dev": "docker compose up -d && concurrently --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,magenta\" \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\"",
     "dev:stop": "docker compose down",
     "db": "docker compose up -d",
-    "db:stop": "docker compose down"
+    "db:stop": "docker compose down",
+    "db:migrate": "pnpm --filter backend exec prisma migrate dev",
+    "db:studio": "pnpm --filter backend exec prisma studio",
+    "db:seed": "pnpm --filter backend exec prisma db seed"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"

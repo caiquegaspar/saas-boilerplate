@@ -8,8 +8,8 @@ import {
 } from 'class-validator';
 
 export class CreateCreatorDto {
-  @IsNotEmpty() name: string;
-  @IsEmail() email: string;
+  @IsNotEmpty() name!: string;
+  @IsEmail() email!: string;
   @IsOptional() phone?: string;
   @IsOptional() platform?: string;
   @IsOptional() @IsInt() @Min(0) audience?: number;
