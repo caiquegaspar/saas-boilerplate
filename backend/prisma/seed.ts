@@ -1,6 +1,3 @@
-// prisma/seed.ts
-// Roda com: pnpm prisma db seed
-
 import { PrismaClient } from '../src/generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
@@ -21,14 +18,14 @@ async function main() {
             enabled: true,
             order: 1,
             data: {
-              headline: 'Monetize sua audiência com estratégia',
+              headline: 'Monetização de audiência.\nCom dados reais.',
               subheadline:
-                'Descubra como creators estão gerando receita previsível',
-              cta: 'Quero participar',
+                'Uma infraestrutura para creators que querem operar com precisão, não com achismo.',
+              cta: 'Iniciar operação',
             },
           },
           {
-            type: 'earnings_simulator',
+            type: 'dashboard_mockup',
             enabled: true,
             order: 2,
             data: {},
@@ -40,18 +37,24 @@ async function main() {
             data: {},
           },
           {
-            type: 'social_proof',
-            enabled: false,
+            type: 'earnings_simulator',
+            enabled: true,
             order: 4,
+            data: {},
+          },
+          {
+            type: 'social_proof',
+            enabled: false, // habilitar quando tiver dados reais
+            order: 5,
             data: {},
           },
           {
             type: 'final_cta',
             enabled: true,
-            order: 5,
+            order: 6,
             data: {
-              headline: 'Pronto para começar?',
-              cta: 'Fazer cadastro',
+              headline: 'Pronto para operar\ncom dados reais?',
+              cta: 'Iniciar operação',
             },
           },
         ],
@@ -59,7 +62,9 @@ async function main() {
     },
   });
 
-  console.log('Seed concluído — landing config "main" criada');
+  console.log(
+    'Seed concluído — landing config "main" criada com DashboardMockup',
+  );
 }
 
 main()

@@ -22,6 +22,12 @@ const FALLBACK_SECTIONS: SectionData[] = [
     },
   },
   {
+    type: "dashboard_mockup",
+    enabled: true,
+    order: 2,
+    data: {},
+  },
+  {
     type: "earnings_simulator",
     enabled: true,
     order: 2,

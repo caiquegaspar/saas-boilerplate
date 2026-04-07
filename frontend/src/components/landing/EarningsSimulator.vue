@@ -1,106 +1,216 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 
-// Simulador de ganhos estimados — calculado no frontend.
-// O valor é intencional: mostra potencial sem ser uma promessa.
-// Dados plausíveis, não de promessa — alinhado com a diretriz do manual.
-
-const audience = ref(10000);
+const audience = ref(50000);
 
 const estimated = computed(() => {
-  // Fórmula simplificada: ~R$8 por 1000 seguidores (conservador)
   const base = Math.floor((audience.value / 1000) * 8);
   return base.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 });
 
-const formatted = computed(() => audience.value.toLocaleString("pt-BR"));
+const formatted = computed(() =>
+  audience.value >= 1000 ? (audience.value / 1000).toFixed(0) + "k" : audience.value.toString(),
+);
 </script>
 
 <template>
-  <section class="simulator">
-    <h2 class="simulator__title">Quanto você pode gerar?</h2>
-    <p class="simulator__sub">Ajuste o tamanho da sua audiência</p>
+  <section class="sim">
+    <div class="container">
+      <div class="sim__inner">
+        <div class="sim__left">
+          <span class="label">Projeção</span>
+          <h2 class="sim__title">Quanto vale\na sua audiência?</h2>
+          <p class="sim__desc">
+            Ajuste o tamanho da sua base. O sistema calcula a receita potencial com base em dados
+            reais de conversão.
+          </p>
+        </div>
 
-    <div class="simulator__control">
-      <label class="simulator__label"> {{ formatted }} seguidores </label>
-      <input
-        v-model="audience"
-        type="range"
-        min="1000"
-        max="500000"
-        step="1000"
-        class="simulator__slider"
-      />
+        <div class="sim__right">
+          <div class="sim__control">
+            <div class="sim__control-header">
+              <span class="sim__audience-label">Audiência</span>
+              <span class="sim__audience-value">{{ formatted }} seguidores</span>
+            </div>
+            <input
+              v-model="audience"
+              type="range"
+              min="1000"
+              max="500000"
+              step="1000"
+              class="sim__slider"
+            />
+            <div class="sim__scale">
+              <span>1k</span>
+              <span>250k</span>
+              <span>500k</span>
+            </div>
+          </div>
+
+          <div class="sim__output">
+            <div class="sim__output-main">
+              <span class="sim__output-label">Receita potencial</span>
+              <span class="sim__output-value">{{ estimated }}</span>
+              <span class="sim__output-period">por mês</span>
+            </div>
+            <p class="sim__disclaimer">
+              Estimativa conservadora baseada em R$8/mil seguidores. Varia por nicho e engajamento.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="simulator__result">
-      <span class="simulator__amount">{{ estimated }}</span>
-      <span class="simulator__period">/ mês estimado</span>
-    </div>
-
-    <p class="simulator__disclaimer">
-      Estimativa baseada em dados reais de creators na plataforma. Resultado varia conforme nicho e
-      engajamento.
-    </p>
   </section>
 </template>
 
 <style scoped>
-.simulator {
-  padding: 4rem 1.5rem;
-  text-align: center;
-  max-width: 540px;
-  margin: 0 auto;
+.sim {
+  padding: var(--section-padding) 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
 }
 
-.simulator__title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+.sim__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
 }
 
-.simulator__sub {
-  opacity: 0.6;
-  margin-bottom: 2rem;
-}
-
-.simulator__control {
-  margin-bottom: 2rem;
-}
-
-.simulator__label {
+.sim__left .label {
   display: block;
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
-}
-
-.simulator__slider {
-  width: 100%;
-  accent-color: currentColor;
-}
-
-.simulator__result {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.simulator__amount {
-  font-size: 3rem;
+.sim__title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  white-space: pre-line;
 }
 
-.simulator__period {
-  font-size: 1rem;
-  opacity: 0.6;
+.sim__desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  font-weight: 300;
 }
 
-.simulator__disclaimer {
-  font-size: 0.8rem;
-  opacity: 0.5;
+/* Direita */
+.sim__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sim__control {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.sim__control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.sim__audience-label {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.sim__audience-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Slider */
+.sim__slider {
+  width: 100%;
+  height: 2px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-surface-3);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.sim__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: 2px solid var(--color-black);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+  transition: box-shadow 0.15s;
+}
+
+.sim__slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 5px var(--color-accent-glow);
+}
+
+.sim__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--color-text-subtle);
+}
+
+/* Output */
+.sim__output {
+  background: var(--color-accent-dim);
+  border: 1px solid rgba(109, 40, 217, 0.2);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.sim__output-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.sim__output-label {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.sim__output-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.sim__output-period {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.sim__disclaimer {
+  font-size: 0.75rem;
+  color: var(--color-text-subtle);
   line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .sim__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
 }
 </style>

@@ -4,6 +4,7 @@ import { useLanding } from "@/composables/useLanding";
 import { useTracking } from "@/composables/useTracking";
 
 import HeroSection from "@/components/landing/HeroSection.vue";
+import DashboardMockup from "@/components/landing/DashboardMockup.vue";
 import EarningsSimulator from "@/components/landing/EarningsSimulator.vue";
 import HowItWorks from "@/components/landing/HowItWorks.vue";
 import SocialProof from "@/components/landing/SocialProof.vue";
@@ -15,6 +16,7 @@ const { sections, loading } = useLanding();
 
 const componentMap: Record<string, Component> = {
   hero: HeroSection,
+  dashboard_mockup: DashboardMockup,
   earnings_simulator: EarningsSimulator,
   how_it_works: HowItWorks,
   social_proof: SocialProof,
@@ -38,6 +40,7 @@ function resolveSection(type: string) {
         :is="resolveSection(section.type)"
         v-bind="section.data ?? {}"
       />
+      {{ section }}
     </template>
   </main>
 </template>
@@ -47,24 +50,23 @@ function resolveSection(type: string) {
   min-height: 100vh;
   display: flex;
   align-items: flex-start;
-  justify-content: center;
 }
 
 .landing-loading__bar {
   width: 100%;
   height: 2px;
-  background: currentColor;
-  opacity: 0.15;
+  background: var(--color-accent);
+  opacity: 0.4;
   animation: shimmer 1.2s ease-in-out infinite;
 }
 
 @keyframes shimmer {
   0%,
   100% {
-    opacity: 0.1;
+    opacity: 0.2;
   }
   50% {
-    opacity: 0.3;
+    opacity: 0.6;
   }
 }
 </style>
