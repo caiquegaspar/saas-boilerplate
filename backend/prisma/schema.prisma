@@ -12,6 +12,7 @@ model Creator {
   id             String   @id @default(uuid())
   name           String
   email          String   @unique
+  phone          String?
   niche          String?
   audience       Int?
   platform       String?

@@ -1,28 +1,17 @@
 # ==========================================
-# GERAL / NODE (Aplica ao Front e Back)
+# DEPENDÊNCIAS
 # ==========================================
 node_modules/
+
+# ==========================================
+# BUILD / OUTPUT
+# ==========================================
 dist/
 dist-ssr/
 coverage/
 .pnpm-store/
 *.tsbuildinfo
 .eslintcache
-
-# ==========================================
-# SEGURANÇA / VARIÁVEIS DE AMBIENTE
-# (Crucial para o Backend NestJS não vazar senhas)
-# ==========================================
-.env
-.env.*
-!.env.example
-*.local
-
-# ==========================================
-# DOCKER E BANCO DE DADOS
-# ==========================================
-pgdata/
-docker-compose.override.yml
 
 # ==========================================
 # LOGS
@@ -33,9 +22,30 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
 # ==========================================
-# FRONTEND ESPECÍFICO (Vite/Vue)
+# VARIÁVEIS DE AMBIENTE / SEGURANÇA
+# ==========================================
+.env
+.env.*
+!.env.example
+*.local
+
+# ==========================================
+# PRISMA (GERADOS)
+# ==========================================
+/backend/src/generated/prisma
+/backend/generated/prisma
+
+# ==========================================
+# DOCKER / BANCO
+# ==========================================
+pgdata/
+docker-compose.override.yml
+
+# ==========================================
+# FRONTEND (VUE + VITE + TESTES)
 # ==========================================
 /frontend/cypress/videos/
 /frontend/cypress/screenshots/
@@ -43,9 +53,8 @@ __screenshots__/
 *.timestamp-*-*.mjs
 
 # ==========================================
-# EDITORES E SISTEMA OPERACIONAL
+# EDITORES / IDEs
 # ==========================================
-.DS_Store
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
@@ -55,3 +64,17 @@ __screenshots__/
 *.njsproj
 *.sln
 *.sw?
+
+# ==========================================
+# SISTEMA OPERACIONAL
+# ==========================================
+.DS_Store
+
+# ==========================================
+# OUTROS ARQUIVOS DE UTILIDADE
+# ==========================================
+generate_tree.sh
+.generatetreeignore
+project_structure.txt
+project_structure.md
+.contentignore

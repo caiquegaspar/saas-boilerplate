@@ -24,7 +24,7 @@ export function useTracking() {
     if (utm_campaign) sessionStorage.setItem(TRACKING_KEYS.utmCampaign, String(utm_campaign));
 
     trackingService.send({
-      creatorId: ref ? String(ref) : null,
+      refCode: ref ? String(ref) : null,
       eventType: "view",
       utmSource: utm_source ? String(utm_source) : null,
       utmMedium: utm_medium ? String(utm_medium) : null,

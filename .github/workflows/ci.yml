@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend — build e lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: backend/pnpm-lock.yaml
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+        working-directory: backend
+
+      - name: Lint
+        run: pnpm lint
+        working-directory: backend
+
+      - name: Build
+        run: pnpm build
+        working-directory: backend
+
+  frontend:
+    name: Frontend — build e type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Instalar dependências
+        run: pnpm install --frozen-lockfile
+        working-directory: frontend
+
+      - name: Type-check
+        run: pnpm type-check
+        working-directory: frontend
+
+      - name: Build
+        run: pnpm build-only
+        working-directory: frontend
+        env:
+          VITE_API_URL: http://localhost:3000/api

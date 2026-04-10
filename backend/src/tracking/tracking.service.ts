@@ -3,7 +3,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { createHash } from 'crypto';
 
 export interface TrackEventPayload {
-  creatorId?: string | null;
+  refCode?: string | null;
   campaignId?: string | null;
   eventType: string;
   utmSource?: string;
@@ -25,9 +25,19 @@ export class TrackingService {
       ? createHash('sha256').update(payload.ip).digest('hex')
       : null;
 
+    let resolvedCreatorId = null;
+    if (payload.refCode) {
+      const creator = await this.prisma.creator.findUnique({
+        where: { refCode: payload.refCode },
+      });
+      if (creator) {
+        resolvedCreatorId = creator.id;
+      }
+    }
+
     return this.prisma.event.create({
       data: {
-        creatorId: payload.creatorId ?? null,
+        creatorId: resolvedCreatorId,
         campaignId: payload.campaignId ?? null,
         eventType: payload.eventType,
         utmSource: payload.utmSource ?? null,

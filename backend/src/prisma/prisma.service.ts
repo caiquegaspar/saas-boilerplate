@@ -7,6 +7,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 export class PrismaService extends PrismaClient {
   constructor() {
     const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     const adapter = new PrismaPg(pool as any);
 
     super({ adapter });

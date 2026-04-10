@@ -12,18 +12,14 @@ export const useFormStore = defineStore("form", () => {
   const error = ref<string | null>(null);
 
   const data = ref<CreateCreatorDto>({
-    // Etapa 1 — entrada leve
     name: "",
     email: "",
     phone: "",
-    // Etapa 2 — diagnóstico de audiência
     platform: "",
     audience: undefined,
     niche: "",
-    // Etapa 3 — análise de monetização
     currentRevenue: "",
     monetization: [],
-    // Etapa 4 — filtragem de perfil
     availability: "",
     goal: "",
     commitment: "",
@@ -40,9 +36,6 @@ export const useFormStore = defineStore("form", () => {
     if (currentStep.value > 1) currentStep.value--;
   }
 
-  // Salva progresso no sessionStorage a cada etapa avançada.
-  // sessionStorage — não localStorage — porque ao abrir nova sessão
-  // o creator deve começar do zero, não continuar de onde parou.
   function persistStep() {
     sessionStorage.setItem(
       STORAGE_KEY,
@@ -72,8 +65,8 @@ export const useFormStore = defineStore("form", () => {
       const result = await creatorService.create(data.value);
       sessionStorage.removeItem(STORAGE_KEY);
       return result;
-    } catch (e: any) {
-      const msg = e?.response?.data?.message;
+    } catch (e: unknown) {
+      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
       error.value = Array.isArray(msg) ? msg[0] : (msg ?? "Erro ao enviar. Tente novamente.");
       throw e;
     } finally {

@@ -2,9 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 
 export class CreateCampaignDto {
-  creatorId: string;
-  name: string;
-  slug: string;
+  creatorId!: string;
+  name!: string;
+  slug!: string;
   niche?: string;
 }
 

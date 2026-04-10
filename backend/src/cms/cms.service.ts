@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
+import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class CmsService {
@@ -14,14 +15,14 @@ export class CmsService {
     return config;
   }
 
-  async update(id: string, content: any) {
+  async update(id: string, content: Prisma.InputJsonValue) {
     return this.prisma.landingConfig.update({
       where: { id },
       data: { content },
     });
   }
 
-  async seed(slug: string, content: any) {
+  async seed(slug: string, content: Prisma.InputJsonValue) {
     return this.prisma.landingConfig.upsert({
       where: { slug },
       update: {},

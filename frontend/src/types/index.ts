@@ -33,7 +33,7 @@ export interface CreateCreatorDto {
 }
 
 export interface TrackEventPayload {
-  creatorId?: string | null;
+  refCode?: string | null;
   eventType: string;
   utmSource?: string | null;
   utmMedium?: string | null;

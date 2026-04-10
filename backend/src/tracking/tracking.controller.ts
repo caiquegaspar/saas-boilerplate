@@ -1,5 +1,5 @@
 import { Controller, Post, Body, Ip, Headers } from '@nestjs/common';
-import { TrackingService } from './tracking.service';
+import { TrackingService, type TrackEventPayload } from './tracking.service';
 
 @Controller('track')
 export class TrackingController {
@@ -7,11 +7,10 @@ export class TrackingController {
 
   @Post('event')
   async trackEvent(
-    @Body() body: any,
+    @Body() body: TrackEventPayload,
     @Ip() ip: string,
     @Headers('referer') origin: string,
   ) {
-    // Falha silenciosa — evento perdido é melhor que página quebrada
     try {
       return await this.trackingService.record({ ...body, origin, ip });
     } catch {

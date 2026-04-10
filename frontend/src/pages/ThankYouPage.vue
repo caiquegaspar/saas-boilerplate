@@ -7,7 +7,7 @@ import { TRACKING_KEYS } from "@/composables/useTracking";
 // Lê os parâmetros salvos pelo useTracking para fechar o funil.
 onMounted(() => {
   trackingService.send({
-    creatorId: sessionStorage.getItem(TRACKING_KEYS.ref),
+    refCode: sessionStorage.getItem("nexus_ref"),
     eventType: "conversion",
     utmSource: sessionStorage.getItem(TRACKING_KEYS.utmSource) || null,
     utmMedium: sessionStorage.getItem(TRACKING_KEYS.utmMedium) || null,

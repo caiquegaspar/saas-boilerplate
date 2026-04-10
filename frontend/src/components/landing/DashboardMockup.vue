@@ -2,6 +2,13 @@
 // Mockup estático do dashboard — prova implícita de que o produto existe.
 // Mostra a interface do painel admin com dados plausíveis.
 // Nenhum dado real é exibido aqui.
+
+const rows = [
+  { name: "Ana Rodrigues", niche: "fitness", conv: "142" },
+  { name: "Lucas Melo", niche: "finanças", conv: "118" },
+  { name: "Carol Dias", niche: "tecnologia", conv: "97" },
+  { name: "Pedro Costa", niche: "educação", conv: "84" },
+];
 </script>
 
 <template>
@@ -15,9 +22,8 @@
         </p>
       </div>
 
-      <!-- Dashboard mockup -->
       <div class="mockup">
-        <!-- Barra superior -->
+        <!-- Topbar -->
         <div class="mockup__topbar">
           <div class="mockup__topbar-left">
             <span class="mockup__logo">NEXUS</span>
@@ -50,9 +56,8 @@
             </div>
           </nav>
 
-          <!-- Conteúdo principal -->
+          <!-- Content -->
           <main class="mockup__content">
-            <!-- Cards de métricas -->
             <div class="mockup__cards">
               <div class="mockup__card">
                 <span class="mockup__card-label">Creators ativos</span>
@@ -76,9 +81,7 @@
               </div>
             </div>
 
-            <!-- Gráfico simulado + tabela -->
             <div class="mockup__row">
-              <!-- Gráfico de barras -->
               <div class="mockup__chart">
                 <div class="mockup__chart-header">
                   <span class="mockup__chart-title">Conversões por dia</span>
@@ -116,12 +119,9 @@
                 </div>
               </div>
 
-              <!-- Mini tabela de top creators -->
               <div class="mockup__table">
-                <div class="mockup__table-header">
-                  <span>Top creators</span>
-                </div>
-                <div class="mockup__table-row" v-for="row in rows" :key="row.name">
+                <div class="mockup__table-header">Top creators</div>
+                <div v-for="row in rows" :key="row.name" class="mockup__table-row">
                   <div class="mockup__table-avatar" />
                   <div class="mockup__table-info">
                     <span class="mockup__table-name">{{ row.name }}</span>
@@ -135,28 +135,12 @@
         </div>
       </div>
 
-      <!-- Caption abaixo do mockup -->
       <p class="mockup-section__caption">
         Dados fictícios para fins ilustrativos. Sua operação real aparece aqui.
       </p>
     </div>
   </section>
 </template>
-
-<script lang="ts">
-export default {
-  data() {
-    return {
-      rows: [
-        { name: "Ana Rodrigues", niche: "fitness", conv: "142" },
-        { name: "Lucas Melo", niche: "finanças", conv: "118" },
-        { name: "Carol Dias", niche: "tecnologia", conv: "97" },
-        { name: "Pedro Costa", niche: "educação", conv: "84" },
-      ],
-    };
-  },
-};
-</script>
 
 <style scoped>
 .mockup-section {
@@ -188,8 +172,6 @@ export default {
   font-weight: 300;
 }
 
-/* ─── Dashboard mockup ───────────────────────────────────────────────────── */
-
 .mockup {
   border: 1px solid var(--color-border-mid);
   border-radius: 12px;
@@ -198,7 +180,6 @@ export default {
   box-shadow: 0 0 80px rgba(109, 40, 217, 0.08);
 }
 
-/* Topbar */
 .mockup__topbar {
   display: flex;
   align-items: center;
@@ -218,7 +199,6 @@ export default {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--color-text);
 }
 
 .mockup__sep {
@@ -253,14 +233,12 @@ export default {
   background: #10b981;
 }
 
-/* Body */
 .mockup__body {
   display: grid;
   grid-template-columns: 160px 1fr;
   min-height: 420px;
 }
 
-/* Sidebar */
 .mockup__sidebar {
   padding: 1rem 0.75rem;
   border-right: 1px solid var(--color-border);
@@ -277,7 +255,6 @@ export default {
   border-radius: 6px;
   font-size: 0.75rem;
   color: var(--color-text-muted);
-  cursor: default;
 }
 
 .mockup__nav-item--active {
@@ -296,7 +273,6 @@ export default {
   background: var(--color-accent);
 }
 
-/* Content */
 .mockup__content {
   padding: 1.25rem;
   display: flex;
@@ -304,7 +280,6 @@ export default {
   gap: 1.25rem;
 }
 
-/* Cards */
 .mockup__cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -335,7 +310,6 @@ export default {
   font-size: 1.375rem;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: var(--color-text);
 }
 
 .mockup__card-delta {
@@ -346,14 +320,12 @@ export default {
   color: #10b981;
 }
 
-/* Row chart + table */
 .mockup__row {
   display: grid;
   grid-template-columns: 1fr 220px;
   gap: 0.75rem;
 }
 
-/* Gráfico */
 .mockup__chart {
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
@@ -371,7 +343,6 @@ export default {
 .mockup__chart-title {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-text);
 }
 
 .mockup__chart-range {
@@ -400,7 +371,6 @@ export default {
   width: 100%;
   background: var(--color-surface-3);
   border-radius: 3px 3px 0 0;
-  transition: background 0.15s;
 }
 
 .mockup__bar--accent {
@@ -412,7 +382,6 @@ export default {
   color: var(--color-text-muted);
 }
 
-/* Tabela */
 .mockup__table {
   background: var(--color-surface-2);
   border: 1px solid var(--color-border);
@@ -458,7 +427,6 @@ export default {
 .mockup__table-name {
   font-size: 0.6875rem;
   font-weight: 500;
-  color: var(--color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -475,7 +443,6 @@ export default {
   color: var(--color-accent);
 }
 
-/* Caption */
 .mockup-section__caption {
   text-align: center;
   margin-top: 1.25rem;
@@ -483,7 +450,6 @@ export default {
   color: var(--color-text-subtle);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .mockup__body {
     grid-template-columns: 1fr;

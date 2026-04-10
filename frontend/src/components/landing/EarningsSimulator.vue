@@ -19,7 +19,8 @@ const formatted = computed(() =>
       <div class="sim__inner">
         <div class="sim__left">
           <span class="label">Projeção</span>
-          <h2 class="sim__title">Quanto vale\na sua audiência?</h2>
+          <!-- white-space: pre-line interpreta \n como quebra de linha -->
+          <h2 class="sim__title">Quanto vale{{ "\n" }}a sua audiência?</h2>
           <p class="sim__desc">
             Ajuste o tamanho da sua base. O sistema calcula a receita potencial com base em dados
             reais de conversão.
@@ -98,7 +99,6 @@ const formatted = computed(() =>
   font-weight: 300;
 }
 
-/* Direita */
 .sim__right {
   display: flex;
   flex-direction: column;
@@ -130,7 +130,6 @@ const formatted = computed(() =>
   letter-spacing: -0.02em;
 }
 
-/* Slider */
 .sim__slider {
   width: 100%;
   height: 2px;
@@ -166,7 +165,6 @@ const formatted = computed(() =>
   color: var(--color-text-subtle);
 }
 
-/* Output */
 .sim__output {
   background: var(--color-accent-dim);
   border: 1px solid rgba(109, 40, 217, 0.2);
@@ -193,7 +191,6 @@ const formatted = computed(() =>
   font-size: 2.5rem;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--color-text);
 }
 
 .sim__output-period {

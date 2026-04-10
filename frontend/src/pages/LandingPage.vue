@@ -40,7 +40,6 @@ function resolveSection(type: string) {
         :is="resolveSection(section.type)"
         v-bind="section.data ?? {}"
       />
-      {{ section }}
     </template>
   </main>
 </template>

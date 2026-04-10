@@ -3,8 +3,8 @@ import { AuthService } from './auth.service';
 import { IsEmail, IsNotEmpty } from 'class-validator';
 
 class LoginDto {
-  @IsEmail() email: string;
-  @IsNotEmpty() password: string;
+  @IsEmail() email!: string;
+  @IsNotEmpty() password!: string;
 }
 
 @Controller('auth')
