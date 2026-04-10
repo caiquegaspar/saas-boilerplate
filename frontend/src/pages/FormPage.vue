@@ -2,7 +2,7 @@
 import { onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useFormStore } from "@/stores/form";
-import { useTracking } from "@/composables/useTracking";
+import { useTracking, getSessionTrackingParams } from "@/composables/useTracking";
 import { trackingService } from "@/services/tracking";
 
 const router = useRouter();
@@ -10,13 +10,26 @@ const form = useFormStore();
 
 useTracking();
 
+const FORM_START_KEY = "nexus_form_start_sent";
+
 onMounted(() => {
   form.restoreFromSession();
-  if (form.currentStep === 1) {
+
+  if (form.currentStep === 1 && !sessionStorage.getItem(FORM_START_KEY)) {
+    const { refCode, utmSource, utmMedium, utmCampaign, utmContent, utmTerm } =
+      getSessionTrackingParams();
+
     trackingService.send({
-      refCode: sessionStorage.getItem("nexus_ref"),
+      refCode,
       eventType: "form_start",
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+      utmTerm,
     });
+
+    sessionStorage.setItem(FORM_START_KEY, "1");
   }
 });
 
@@ -48,10 +61,9 @@ async function handleSubmit() {
   if (!validateStep()) return;
   try {
     await form.submit();
+    sessionStorage.removeItem(FORM_START_KEY);
     router.push("/obrigado");
-  } catch {
-    /* erro já em form.error */
-  }
+  } catch {}
 }
 
 function toggleMonetization(opt: string) {
@@ -102,20 +114,17 @@ const stepDescs = [
 
 <template>
   <div class="form-page">
-    <!-- Topbar -->
     <header class="form-page__topbar">
       <a href="/" class="form-page__logo">NEXUS</a>
       <span class="form-page__topbar-step">{{ form.currentStep }}/{{ form.totalSteps }}</span>
     </header>
 
-    <!-- Progress -->
     <div class="form-page__progress">
       <div class="form-page__progress-fill" :style="{ width: form.progress + '%' }" />
     </div>
 
     <main class="form-page__main">
       <div class="form-page__container">
-        <!-- Step header -->
         <div class="form-page__step-header">
           <div class="form-page__dots">
             <div
@@ -132,7 +141,6 @@ const stepDescs = [
           <h1 class="form-page__title">{{ stepDescs[form.currentStep - 1] }}</h1>
         </div>
 
-        <!-- ── Etapa 1 — Dados básicos ── -->
         <section v-if="form.currentStep === 1" class="form-page__fields">
           <div class="field">
             <label class="field__label">Nome completo</label>
@@ -156,8 +164,7 @@ const stepDescs = [
           </div>
           <div class="field">
             <label class="field__label">
-              WhatsApp
-              <span class="field__optional">opcional</span>
+              WhatsApp <span class="field__optional">opcional</span>
             </label>
             <input
               v-model="form.data.phone"
@@ -169,7 +176,6 @@ const stepDescs = [
           </div>
         </section>
 
-        <!-- ── Etapa 2 — Audiência ── -->
         <section v-else-if="form.currentStep === 2" class="form-page__fields">
           <div class="field">
             <label class="field__label">Plataforma principal</label>
@@ -220,7 +226,6 @@ const stepDescs = [
           </div>
         </section>
 
-        <!-- ── Etapa 3 — Monetização ── -->
         <section v-else-if="form.currentStep === 3" class="form-page__fields">
           <div class="field">
             <label class="field__label">Receita mensal atual</label>
@@ -239,8 +244,7 @@ const stepDescs = [
           </div>
           <div class="field">
             <label class="field__label">
-              Métodos que já usa
-              <span class="field__hint">pode selecionar mais de um</span>
+              Métodos que já usa <span class="field__hint">pode selecionar mais de um</span>
             </label>
             <div class="chips">
               <button
@@ -257,7 +261,6 @@ const stepDescs = [
           </div>
         </section>
 
-        <!-- ── Etapa 4 — Perfil ── -->
         <section v-else-if="form.currentStep === 4" class="form-page__fields">
           <div class="field">
             <label class="field__label">Disponibilidade para o projeto</label>
@@ -300,10 +303,8 @@ const stepDescs = [
           </div>
         </section>
 
-        <!-- Erro -->
         <p v-if="form.error" class="form-page__error">{{ form.error }}</p>
 
-        <!-- Navegação -->
         <div class="form-page__nav">
           <button
             v-if="form.currentStep > 1"
@@ -313,7 +314,6 @@ const stepDescs = [
           >
             ← Voltar
           </button>
-
           <button
             v-if="form.currentStep < form.totalSteps"
             type="button"
@@ -331,7 +331,6 @@ const stepDescs = [
               />
             </svg>
           </button>
-
           <button
             v-else
             type="button"
@@ -365,7 +364,6 @@ const stepDescs = [
   flex-direction: column;
 }
 
-/* Topbar */
 .form-page__topbar {
   display: flex;
   align-items: center;
@@ -387,7 +385,6 @@ const stepDescs = [
   color: var(--color-text-muted);
 }
 
-/* Progress */
 .form-page__progress {
   height: 2px;
   background: var(--color-surface-2);
@@ -399,7 +396,6 @@ const stepDescs = [
   transition: width 0.4s ease;
 }
 
-/* Main */
 .form-page__main {
   flex: 1;
   display: flex;
@@ -412,7 +408,6 @@ const stepDescs = [
   max-width: 560px;
 }
 
-/* Step header */
 .form-page__step-header {
   margin-bottom: 2.5rem;
 }
@@ -455,7 +450,6 @@ const stepDescs = [
   line-height: 1.3;
 }
 
-/* Fields */
 .form-page__fields {
   display: flex;
   flex-direction: column;
@@ -520,7 +514,6 @@ const stepDescs = [
   line-height: 1.6;
 }
 
-/* Slider */
 .field__slider {
   width: 100%;
   height: 2px;
@@ -555,7 +548,6 @@ const stepDescs = [
   color: var(--color-text-subtle);
 }
 
-/* Chips */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -599,7 +591,6 @@ const stepDescs = [
   padding: 0.75rem 1rem;
 }
 
-/* Erro */
 .form-page__error {
   font-size: 0.875rem;
   color: #f87171;
@@ -610,7 +601,6 @@ const stepDescs = [
   border-radius: 6px;
 }
 
-/* Navegação */
 .form-page__nav {
   display: flex;
   gap: 0.75rem;

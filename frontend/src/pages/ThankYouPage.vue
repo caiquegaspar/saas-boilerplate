@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { trackingService } from "@/services/tracking";
-import { TRACKING_KEYS } from "@/composables/useTracking";
+import { getSessionTrackingParams } from "@/composables/useTracking";
 
-// Pixel de conversão — dispara ao chegar nesta página após o cadastro.
-// Lê os parâmetros salvos pelo useTracking para fechar o funil.
 onMounted(() => {
+  const { refCode, utmSource, utmMedium, utmCampaign, utmContent, utmTerm } =
+    getSessionTrackingParams();
+
   trackingService.send({
-    refCode: sessionStorage.getItem("nexus_ref"),
+    refCode,
     eventType: "conversion",
-    utmSource: sessionStorage.getItem(TRACKING_KEYS.utmSource) || null,
-    utmMedium: sessionStorage.getItem(TRACKING_KEYS.utmMedium) || null,
-    utmCampaign: sessionStorage.getItem(TRACKING_KEYS.utmCampaign) || null,
+    utmSource,
+    utmMedium,
+    utmCampaign,
+    utmContent,
+    utmTerm,
   });
 });
 </script>

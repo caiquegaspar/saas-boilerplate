@@ -39,6 +39,7 @@ export interface TrackEventPayload {
   utmMedium?: string | null;
   utmCampaign?: string | null;
   utmContent?: string | null;
+  utmTerm?: string | null;
   metadata?: Record<string, unknown>;
 }
 
