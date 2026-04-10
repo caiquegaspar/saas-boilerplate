@@ -7,7 +7,7 @@ on:
 
 jobs:
   backend:
-    name: Backend — build e lint
+    name: Backend - build e lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         working-directory: backend
 
   frontend:
-    name: Frontend — build e type-check
+    name: Frontend - build e type-check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
