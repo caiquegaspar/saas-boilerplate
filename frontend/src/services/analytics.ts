@@ -1,5 +1,5 @@
 import api from "./api";
-import type { AnalyticsOverview, Creator } from "@/types";
+import type { AnalyticsOverview, Creator, UtmRow } from "@/types";
 
 export const analyticsService = {
   async getOverview(): Promise<AnalyticsOverview> {
@@ -14,6 +14,11 @@ export const analyticsService = {
 
   async getPerformance(): Promise<unknown[]> {
     const { data } = await api.get("/analytics/performance");
+    return data;
+  },
+
+  async getUtmBreakdown(): Promise<UtmRow[]> {
+    const { data } = await api.get<UtmRow[]>("/analytics/utm");
     return data;
   },
 };

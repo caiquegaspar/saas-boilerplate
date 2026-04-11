@@ -1,14 +1,18 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AuthService {
-  constructor(private jwtService: JwtService) {}
+  constructor(
+    private jwtService: JwtService,
+    private config: ConfigService,
+  ) {}
 
   login(email: string, password: string) {
     if (
-      email !== process.env.ADMIN_EMAIL ||
-      password !== process.env.ADMIN_PASSWORD
+      email !== this.config.get<string>('ADMIN_EMAIL') ||
+      password !== this.config.get<string>('ADMIN_PASSWORD')
     ) {
       throw new UnauthorizedException('Credenciais inválidas');
     }

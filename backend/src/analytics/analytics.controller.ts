@@ -5,7 +5,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 @Controller('analytics')
 @UseGuards(JwtAuthGuard)
 export class AnalyticsController {
-  constructor(private analyticsService: AnalyticsService) {}
+  constructor(private readonly analyticsService: AnalyticsService) {}
 
   @Get('overview')
   getOverview() {
@@ -20,5 +20,10 @@ export class AnalyticsController {
   @Get('performance')
   getPerformance() {
     return this.analyticsService.getCreatorsPerformance();
+  }
+
+  @Get('utm')
+  getUtmBreakdown() {
+    return this.analyticsService.getUtmBreakdown();
   }
 }

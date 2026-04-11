@@ -14,15 +14,15 @@ export class AnalyticsService {
         this.prisma.event.count({ where: { eventType: 'conversion' } }),
       ]);
 
+    const conversionRate =
+      totalViews > 0 ? (totalConversions / totalViews) * 100 : 0;
+
     return {
       totalCreators,
       totalViews,
       totalFormStarts,
       totalConversions,
-      conversionRate:
-        totalViews > 0
-          ? ((totalConversions / totalViews) * 100).toFixed(1) + '%'
-          : '0%',
+      conversionRate,
     };
   }
 
@@ -44,11 +44,84 @@ export class AnalyticsService {
   }
 
   async getCreatorsPerformance() {
-    // Agrupa eventos por creator e origem para análise de funil
-    return this.prisma.event.groupBy({
-      by: ['creatorId', 'utmSource'],
-      _count: { eventType: true },
-      orderBy: { creatorId: 'asc' },
+    const grouped = await this.prisma.event.groupBy({
+      by: ['creatorId', 'eventType'],
+      _count: { id: true },
+      where: {
+        creatorId: { not: null },
+        eventType: { in: ['view', 'form_start', 'conversion'] },
+      },
     });
+
+    const map = new Map<
+      string,
+      { views: number; formStarts: number; conversions: number }
+    >();
+
+    for (const row of grouped) {
+      const cId = row.creatorId!;
+      if (!map.has(cId))
+        map.set(cId, { views: 0, formStarts: 0, conversions: 0 });
+      const entry = map.get(cId)!;
+
+      if (row.eventType === 'view') entry.views += row._count.id;
+      if (row.eventType === 'form_start') entry.formStarts += row._count.id;
+      if (row.eventType === 'conversion') entry.conversions += row._count.id;
+    }
+
+    return Array.from(map.entries()).map(([creatorId, counts]) => ({
+      creatorId,
+      ...counts,
+      conversionRate:
+        counts.views > 0 ? (counts.conversions / counts.views) * 100 : 0,
+    }));
+  }
+
+  async getUtmBreakdown() {
+    const grouped = await this.prisma.event.groupBy({
+      by: ['utmSource', 'utmMedium', 'utmCampaign', 'eventType'],
+      _count: { id: true },
+      where: { utmSource: { not: null } },
+    });
+
+    const map = new Map<
+      string,
+      {
+        source: string;
+        medium: string | null;
+        campaign: string | null;
+        views: number;
+        formStarts: number;
+        conversions: number;
+      }
+    >();
+
+    for (const row of grouped) {
+      const key = `${row.utmSource}__${row.utmMedium ?? ''}__${row.utmCampaign ?? ''}`;
+
+      if (!map.has(key)) {
+        map.set(key, {
+          source: row.utmSource!,
+          medium: row.utmMedium,
+          campaign: row.utmCampaign,
+          views: 0,
+          formStarts: 0,
+          conversions: 0,
+        });
+      }
+
+      const entry = map.get(key)!;
+      if (row.eventType === 'view') entry.views += row._count.id;
+      if (row.eventType === 'form_start') entry.formStarts += row._count.id;
+      if (row.eventType === 'conversion') entry.conversions += row._count.id;
+    }
+
+    return Array.from(map.values())
+      .map((entry) => ({
+        ...entry,
+        conversionRate:
+          entry.views > 0 ? (entry.conversions / entry.views) * 100 : 0,
+      }))
+      .sort((a, b) => b.conversions - a.conversions);
   }
 }

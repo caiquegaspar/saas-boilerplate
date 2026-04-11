@@ -48,7 +48,17 @@ export interface AnalyticsOverview {
   totalViews: number;
   totalFormStarts: number;
   totalConversions: number;
-  conversionRate: string;
+  conversionRate: number;
+}
+
+export interface UtmRow {
+  source: string;
+  medium: string | null;
+  campaign: string | null;
+  views: number;
+  formStarts: number;
+  conversions: number;
+  conversionRate: number;
 }
 
 export interface SectionData {

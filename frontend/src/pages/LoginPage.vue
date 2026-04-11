@@ -27,113 +27,170 @@ async function submit() {
 
 <template>
   <div class="login">
-    <form class="login__form" @submit.prevent="submit">
-      <h1 class="login__title">NEXUS Admin</h1>
-
-      <div class="login__field">
-        <label for="email">E-mail</label>
-        <input
-          id="email"
-          v-model="email"
-          type="email"
-          required
-          autocomplete="email"
-          placeholder="admin@nexus.com"
-        />
+    <div class="login__card">
+      <div class="login__header">
+        <span class="login__logo">NEXUS</span>
+        <h1 class="login__title">Acesso admin</h1>
+        <p class="login__sub">Área restrita. Use suas credenciais de acesso.</p>
       </div>
 
-      <div class="login__field">
-        <label for="password">Senha</label>
-        <input
-          id="password"
-          v-model="password"
-          type="password"
-          required
-          autocomplete="current-password"
-        />
-      </div>
+      <form @submit.prevent="submit" class="login__form">
+        <div class="field">
+          <label class="field__label" for="email">E-mail</label>
+          <input
+            id="email"
+            v-model="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="admin@nexus.com"
+            class="field__input"
+          />
+        </div>
 
-      <p v-if="error" class="login__error">{{ error }}</p>
+        <div class="field">
+          <label class="field__label" for="password">Senha</label>
+          <input
+            id="password"
+            v-model="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="field__input"
+          />
+        </div>
 
-      <button type="submit" :disabled="loading" class="login__btn">
-        {{ loading ? "Entrando…" : "Entrar" }}
-      </button>
-    </form>
+        <p v-if="error" class="login__error">{{ error }}</p>
+
+        <button type="submit" :disabled="loading" class="login__btn">
+          {{ loading ? "Entrando…" : "Entrar no sistema" }}
+        </button>
+      </form>
+    </div>
   </div>
 </template>
 
 <style scoped>
 .login {
   min-height: 100vh;
+  background: var(--color-black);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
 }
 
-.login__form {
+.login__card {
   width: 100%;
-  max-width: 360px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  max-width: 400px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 2.5rem;
+}
+
+.login__header {
+  margin-bottom: 2rem;
+}
+
+.login__logo {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
 }
 
 .login__title {
   font-size: 1.5rem;
   font-weight: 700;
-  text-align: center;
-  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.375rem;
+  color: var(--color-text);
 }
 
-.login__field {
+.login__sub {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+.login__form {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 1.25rem;
 }
 
-.login__field label {
-  font-size: 0.875rem;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-size: 0.8125rem;
   font-weight: 500;
+  color: var(--color-text);
 }
 
-.login__field input {
-  padding: 0.625rem 0.875rem;
-  border: 1px solid currentColor;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  opacity: 0.8;
-  background: transparent;
-}
-
-.login__field input:focus {
+.field__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-family: var(--font);
   outline: none;
-  opacity: 1;
+  transition: border-color 0.15s;
+}
+
+.field__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field__input:focus {
+  border-color: var(--color-accent);
 }
 
 .login__error {
   font-size: 0.875rem;
-  color: #e53e3e;
-  text-align: center;
+  color: #f87171;
+  padding: 0.75rem 1rem;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: 6px;
 }
 
 .login__btn {
-  padding: 0.75rem;
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--color-accent);
+  color: #fff;
   border: none;
-  border-radius: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-family: var(--font);
   cursor: pointer;
-  background: currentColor;
-  transition: opacity 0.15s;
+  transition:
+    background 0.15s,
+    transform 0.15s;
+  letter-spacing: -0.01em;
+  margin-top: 0.25rem;
+}
+
+.login__btn:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
 }
 
 .login__btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.login__btn:hover:not(:disabled) {
-  opacity: 0.85;
+  transform: none;
 }
 </style>

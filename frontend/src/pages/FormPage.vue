@@ -5,33 +5,48 @@ import { useFormStore } from "@/stores/form";
 import { useTracking, getSessionTrackingParams } from "@/composables/useTracking";
 import { trackingService } from "@/services/tracking";
 
+useTracking();
+
 const router = useRouter();
 const form = useFormStore();
 
-useTracking();
-
 const FORM_START_KEY = "nexus_form_start_sent";
-
-onMounted(() => {
-  form.restoreFromSession();
-
-  if (form.currentStep === 1 && !sessionStorage.getItem(FORM_START_KEY)) {
-    const { refCode, utmSource, utmMedium, utmCampaign, utmContent, utmTerm } =
-      getSessionTrackingParams();
-
-    trackingService.send({
-      refCode,
-      eventType: "form_start",
-      utmSource,
-      utmMedium,
-      utmCampaign,
-      utmContent,
-      utmTerm,
-    });
-
-    sessionStorage.setItem(FORM_START_KEY, "1");
-  }
-});
+const platforms = ["Instagram", "YouTube", "TikTok", "Twitter/X", "LinkedIn", "Outro"];
+const niches = [
+  "Fitness",
+  "Finanças",
+  "Tecnologia",
+  "Moda",
+  "Gastronomia",
+  "Educação",
+  "Entretenimento",
+  "Outro",
+];
+const revenues = [
+  "Ainda não monetizo",
+  "Até R$1.000",
+  "R$1.000–R$5.000",
+  "R$5.000–R$20.000",
+  "Acima de R$20.000",
+];
+const monetizationOptions = [
+  "Stories patrocinados",
+  "Reels/Shorts",
+  "Lives",
+  "Infoprodutos",
+  "Mentorias",
+  "Afiliados",
+  "Outro",
+];
+const availabilities = ["Até 2h por dia", "4h por dia", "Tempo integral"];
+const commitments = ["Quero testar", "Estou comprometido", "É minha prioridade máxima"];
+const stepLabels = ["Identificação", "Sua audiência", "Monetização", "Perfil"];
+const stepDescs = [
+  "Dados básicos para criar seu acesso.",
+  "Onde você opera e qual o tamanho da sua base.",
+  "Como você gera receita hoje.",
+  "Disponibilidade e objetivos.",
+];
 
 function validateStep(): boolean {
   if (form.currentStep === 1) {
@@ -73,43 +88,26 @@ function toggleMonetization(opt: string) {
   else form.data.monetization.splice(idx, 1);
 }
 
-const platforms = ["Instagram", "YouTube", "TikTok", "Twitter/X", "LinkedIn", "Outro"];
-const niches = [
-  "Fitness",
-  "Finanças",
-  "Tecnologia",
-  "Moda",
-  "Gastronomia",
-  "Educação",
-  "Entretenimento",
-  "Outro",
-];
-const revenues = [
-  "Ainda não monetizo",
-  "Até R$1.000",
-  "R$1.000–R$5.000",
-  "R$5.000–R$20.000",
-  "Acima de R$20.000",
-];
-const monetizationOptions = [
-  "Stories patrocinados",
-  "Reels/Shorts",
-  "Lives",
-  "Infoprodutos",
-  "Mentorias",
-  "Afiliados",
-  "Outro",
-];
-const availabilities = ["Até 2h por dia", "4h por dia", "Tempo integral"];
-const commitments = ["Quero testar", "Estou comprometido", "É minha prioridade máxima"];
+onMounted(() => {
+  form.restoreFromSession();
 
-const stepLabels = ["Identificação", "Sua audiência", "Monetização", "Perfil"];
-const stepDescs = [
-  "Dados básicos para criar seu acesso.",
-  "Onde você opera e qual o tamanho da sua base.",
-  "Como você gera receita hoje.",
-  "Disponibilidade e objetivos.",
-];
+  if (form.currentStep === 1 && !sessionStorage.getItem(FORM_START_KEY)) {
+    const { refCode, utmSource, utmMedium, utmCampaign, utmContent, utmTerm } =
+      getSessionTrackingParams();
+
+    trackingService.send({
+      refCode,
+      eventType: "form_start",
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+      utmTerm,
+    });
+
+    sessionStorage.setItem(FORM_START_KEY, "1");
+  }
+});
 </script>
 
 <template>
