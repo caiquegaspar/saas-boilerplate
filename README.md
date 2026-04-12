@@ -44,14 +44,12 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-### 3. Subindo o Banco de Dados
+### 3. Subindo a Infraestrutura e o Banco de Dados
 
-Ligue o container do PostgreSQL e rode as migrações/seeds do Prisma com os comandos automatizados:
+Ligue o container do PostgreSQL, gere as tipagens e popule o banco com um único comando automatizado:
 
 ```bash
-pnpm run db          # Inicia o Docker em background
-pnpm run db:migrate  # Cria as tabelas do banco
-pnpm run db:seed     # Popula o banco com dados de teste
+pnpm run setup
 ```
 
 ### 4. Executando a Aplicação

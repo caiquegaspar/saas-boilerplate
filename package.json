@@ -7,9 +7,11 @@
     "dev:stop": "docker compose down",
     "db": "docker compose up -d",
     "db:stop": "docker compose down",
+    "db:generate": "pnpm --filter backend exec prisma generate",
     "db:migrate": "pnpm --filter backend exec prisma migrate dev",
     "db:studio": "pnpm --filter backend exec prisma studio",
-    "db:seed": "pnpm --filter backend exec prisma db seed"
+    "db:seed": "pnpm --filter backend exec prisma db seed",
+    "setup": "pnpm run db && pnpm run db:generate && pnpm run db:migrate && pnpm run db:seed"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"
