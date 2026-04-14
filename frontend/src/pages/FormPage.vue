@@ -11,57 +11,57 @@ const router = useRouter();
 const form = useFormStore();
 
 const FORM_START_KEY = "nexus_form_start_sent";
-const platforms = ["Instagram", "YouTube", "TikTok", "Twitter/X", "LinkedIn", "Outro"];
+const platforms = ["Instagram", "YouTube", "TikTok", "Twitter/X", "LinkedIn", "Other"];
 const niches = [
   "Fitness",
-  "Finanças",
-  "Tecnologia",
-  "Moda",
-  "Gastronomia",
-  "Educação",
-  "Entretenimento",
-  "Outro",
+  "Finance",
+  "Technology",
+  "Fashion",
+  "Food",
+  "Education",
+  "Entertainment",
+  "Other",
 ];
 const revenues = [
-  "Ainda não monetizo",
-  "Até R$1.000",
-  "R$1.000–R$5.000",
-  "R$5.000–R$20.000",
-  "Acima de R$20.000",
+  "Not monetizing yet",
+  "Under $500",
+  "$500 - $2,000",
+  "$2,000 - $10,000",
+  "Over $10,000",
 ];
 const monetizationOptions = [
-  "Stories patrocinados",
+  "Sponsored Stories",
   "Reels/Shorts",
-  "Lives",
-  "Infoprodutos",
-  "Mentorias",
-  "Afiliados",
-  "Outro",
+  "Live Streams",
+  "Digital Products",
+  "Mentorship",
+  "Affiliates",
+  "Other",
 ];
-const availabilities = ["Até 2h por dia", "4h por dia", "Tempo integral"];
-const commitments = ["Quero testar", "Estou comprometido", "É minha prioridade máxima"];
-const stepLabels = ["Identificação", "Sua audiência", "Monetização", "Perfil"];
+const availabilities = ["Up to 2h/day", "4h/day", "Full-time"];
+const commitments = ["Just testing", "Committed", "Top priority"];
+const stepLabels = ["Identification", "Your Audience", "Monetization", "Profile"];
 const stepDescs = [
-  "Dados básicos para criar seu acesso.",
-  "Onde você opera e qual o tamanho da sua base.",
-  "Como você gera receita hoje.",
-  "Disponibilidade e objetivos.",
+  "Basic details to create your access.",
+  "Where you operate and your base size.",
+  "How you generate revenue today.",
+  "Availability and goals.",
 ];
 
 function validateStep(): boolean {
   if (form.currentStep === 1) {
     if (!form.data.name?.trim()) {
-      alert("Informe seu nome");
+      alert("Please enter your full name.");
       return false;
     }
     if (!form.data.email?.trim()) {
-      alert("Informe seu e-mail");
+      alert("Please enter your email address.");
       return false;
     }
   }
   if (form.currentStep === 2) {
     if (!form.data.platform) {
-      alert("Selecione sua plataforma principal");
+      alert("Please select your main platform.");
       return false;
     }
   }
@@ -141,34 +141,34 @@ onMounted(() => {
 
         <section v-if="form.currentStep === 1" class="form-page__fields">
           <div class="field">
-            <label class="field__label">Nome completo</label>
+            <label class="field__label">Full Name</label>
             <input
               v-model="form.data.name"
               type="text"
               class="field__input"
-              placeholder="Seu nome"
+              placeholder="Your name"
               autocomplete="name"
             />
           </div>
           <div class="field">
-            <label class="field__label">E-mail</label>
+            <label class="field__label">Email Address</label>
             <input
               v-model="form.data.email"
               type="email"
               class="field__input"
-              placeholder="seu@email.com"
+              placeholder="you@email.com"
               autocomplete="email"
             />
           </div>
           <div class="field">
             <label class="field__label">
-              WhatsApp <span class="field__optional">opcional</span>
+              WhatsApp / Phone <span class="field__optional">optional</span>
             </label>
             <input
               v-model="form.data.phone"
               type="tel"
               class="field__input"
-              placeholder="(11) 99999-9999"
+              placeholder="+1 (555) 000-0000"
               autocomplete="tel"
             />
           </div>
@@ -176,7 +176,7 @@ onMounted(() => {
 
         <section v-else-if="form.currentStep === 2" class="form-page__fields">
           <div class="field">
-            <label class="field__label">Plataforma principal</label>
+            <label class="field__label">Main Platform</label>
             <div class="chips">
               <button
                 v-for="p in platforms"
@@ -192,9 +192,9 @@ onMounted(() => {
           </div>
           <div class="field">
             <label class="field__label">
-              Tamanho da audiência
+              Audience Size
               <span class="field__hint"
-                >{{ (form.data.audience ?? 0).toLocaleString("pt-BR") }} seguidores</span
+                >{{ (form.data.audience ?? 0).toLocaleString("en-US") }} followers</span
               >
             </label>
             <input
@@ -208,7 +208,7 @@ onMounted(() => {
             <div class="field__slider-scale"><span>0</span><span>500k</span><span>1M</span></div>
           </div>
           <div class="field">
-            <label class="field__label">Nicho principal</label>
+            <label class="field__label">Main Niche</label>
             <div class="chips">
               <button
                 v-for="n in niches"
@@ -226,7 +226,7 @@ onMounted(() => {
 
         <section v-else-if="form.currentStep === 3" class="form-page__fields">
           <div class="field">
-            <label class="field__label">Receita mensal atual</label>
+            <label class="field__label">Current Monthly Revenue</label>
             <div class="chips chips--column">
               <button
                 v-for="r in revenues"
@@ -242,7 +242,7 @@ onMounted(() => {
           </div>
           <div class="field">
             <label class="field__label">
-              Métodos que já usa <span class="field__hint">pode selecionar mais de um</span>
+              Methods you currently use <span class="field__hint">select multiple</span>
             </label>
             <div class="chips">
               <button
@@ -261,7 +261,7 @@ onMounted(() => {
 
         <section v-else-if="form.currentStep === 4" class="form-page__fields">
           <div class="field">
-            <label class="field__label">Disponibilidade para o projeto</label>
+            <label class="field__label">Availability for the project</label>
             <div class="chips chips--column">
               <button
                 v-for="a in availabilities"
@@ -276,16 +276,16 @@ onMounted(() => {
             </div>
           </div>
           <div class="field">
-            <label class="field__label">Principal objetivo com o NEXUS</label>
+            <label class="field__label">Main goal with NEXUS</label>
             <textarea
               v-model="form.data.goal"
               class="field__textarea"
-              placeholder="O que você quer alcançar nos próximos 90 dias?"
+              placeholder="What do you want to achieve in the next 90 days?"
               rows="3"
             />
           </div>
           <div class="field">
-            <label class="field__label">Nível de comprometimento</label>
+            <label class="field__label">Commitment level</label>
             <div class="chips chips--column">
               <button
                 v-for="c in commitments"
@@ -310,7 +310,7 @@ onMounted(() => {
             class="btn btn--ghost"
             @click="form.prevStep()"
           >
-            ← Voltar
+            ← Back
           </button>
           <button
             v-if="form.currentStep < form.totalSteps"
@@ -318,7 +318,7 @@ onMounted(() => {
             class="btn btn--primary"
             @click="handleNext"
           >
-            Continuar
+            Continue
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M3 8h10M9 4l4 4-4 4"
@@ -336,7 +336,7 @@ onMounted(() => {
             :disabled="form.isSubmitting"
             @click="handleSubmit"
           >
-            {{ form.isSubmitting ? "Enviando…" : "Finalizar cadastro" }}
+            {{ form.isSubmitting ? "Sending…" : "Submit" }}
             <svg v-if="!form.isSubmitting" width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M3 8h10M9 4l4 4-4 4"

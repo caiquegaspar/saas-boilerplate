@@ -65,7 +65,7 @@ export interface SectionData {
   type: string;
   enabled: boolean;
   order: number;
-  data: Record<string, string | number | boolean | string[]>;
+  data: Record<string, string>;
 }
 
 export interface LandingConfig {

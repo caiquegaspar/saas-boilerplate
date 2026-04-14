@@ -5,9 +5,10 @@ import { useAdminStore } from "@/stores/admin";
 import { useAuthStore } from "@/stores/auth";
 import { useClipboard } from "@/composables/useClipboard";
 import { analyticsService } from "@/services/analytics";
-import type { UtmRow } from "@/types";
+import { cmsService } from "@/services/cms";
+import type { LandingConfig, UtmRow } from "@/types";
 
-type Tab = "overview" | "creators" | "utm";
+type Tab = "overview" | "creators" | "utm" | "cms";
 
 const router = useRouter();
 const admin = useAdminStore();
@@ -15,9 +16,33 @@ const auth = useAuthStore();
 const { copy, copied } = useClipboard();
 
 const activeTab = ref<Tab>("overview");
-const utmData = ref<UtmRow[]>([]);
+const utmData = ref([] as UtmRow[]);
 const utmLoading = ref(false);
 const utmError = ref<string | null>(null);
+
+const landingConfig = ref<LandingConfig | null>(null);
+const isSavingCms = ref(false);
+
+async function fetchLandingConfig() {
+  try {
+    landingConfig.value = await cmsService.getLanding();
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+async function saveCms() {
+  if (!landingConfig.value) return;
+  isSavingCms.value = true;
+  try {
+    await cmsService.updateLanding(landingConfig.value.id, landingConfig.value.content);
+    alert("Site atualizado com sucesso!");
+  } catch (e) {
+    alert("Erro ao atualizar o site." + (e instanceof Error ? e.message : ""));
+  } finally {
+    isSavingCms.value = false;
+  }
+}
 
 async function fetchUtm() {
   utmLoading.value = true;
@@ -48,6 +73,7 @@ function formatPct(value: number | undefined | string) {
 onMounted(async () => {
   admin.fetchAll();
   await fetchUtm();
+  await fetchLandingConfig();
 });
 </script>
 
@@ -76,6 +102,13 @@ onMounted(async () => {
           @click="activeTab = 'utm'"
         >
           Origens
+        </button>
+        <button
+          class="admin__tab"
+          :class="{ 'admin__tab--active': activeTab === 'cms' }"
+          @click="activeTab = 'cms'"
+        >
+          Editor do Site
         </button>
       </nav>
       <button class="admin__logout" @click="logout">Sair</button>
@@ -277,6 +310,63 @@ onMounted(async () => {
             Taxa de conversão = conversões / visualizações. Ordenado por conversões.
           </p>
         </template>
+      </section>
+
+      <section v-else-if="activeTab === 'cms'">
+        <div class="admin__section-label">
+          <span class="label">Editor do Site</span>
+        </div>
+        <p class="admin__sub" style="margin-bottom: 2rem">
+          Edite os textos da página inicial. As alterações vão ao ar imediatamente ao salvar.
+        </p>
+
+        <div v-if="landingConfig" style="display: flex; flex-direction: column; gap: 2rem">
+          <div
+            v-for="(section, index) in landingConfig.content.sections"
+            :key="index"
+            class="overview-card"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+              "
+            >
+              <h3 style="font-weight: bold; text-transform: uppercase">
+                Seção: {{ section.type }}
+              </h3>
+              <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer">
+                <input type="checkbox" v-model="section.enabled" /> Mostrar no site
+              </label>
+            </div>
+
+            <!-- Gera um campo de texto dinâmico para cada chave de "data" -->
+            <div v-if="section.data" style="display: flex; flex-direction: column; gap: 1rem">
+              <div v-for="(val, key) in section.data" :key="key" class="field">
+                <label class="field__label">{{ key }}</label>
+                <!-- Se for string, renderiza textarea. Senão (boolean), não faz nada. -->
+                <textarea
+                  v-if="typeof val === 'string'"
+                  v-model="section.data[key]"
+                  class="field__input"
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            @click="saveCms"
+            class="btn btn--primary"
+            style="align-self: flex-start"
+            :disabled="isSavingCms"
+          >
+            {{ isSavingCms ? "Salvando..." : "Salvar Alterações no Site" }}
+          </button>
+        </div>
       </section>
     </main>
   </div>
@@ -579,6 +669,70 @@ onMounted(async () => {
 .btn-copy:hover {
   border-color: var(--color-border-mid);
   color: var(--color-text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field__label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
+  text-transform: capitalize;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+
+.field__input:focus {
+  border-color: var(--color-accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  transition:
+    background 0.15s,
+    opacity 0.15s,
+    transform 0.15s;
+  letter-spacing: -0.01em;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {

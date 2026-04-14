@@ -4,8 +4,8 @@ import { ref, computed } from "vue";
 const audience = ref(50000);
 
 const estimated = computed(() => {
-  const base = Math.floor((audience.value / 1000) * 8);
-  return base.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const base = Math.floor((audience.value / 1000) * 2);
+  return base.toLocaleString("en-US", { style: "currency", currency: "USD" });
 });
 
 const formatted = computed(() =>
@@ -30,8 +30,8 @@ const formatted = computed(() =>
         <div class="sim__right">
           <div class="sim__control">
             <div class="sim__control-header">
-              <span class="sim__audience-label">Audiência</span>
-              <span class="sim__audience-value">{{ formatted }} seguidores</span>
+              <span class="sim__audience-label">Audiência (Seguidores)</span>
+              <span class="sim__audience-value">{{ formatted }}</span>
             </div>
             <input
               v-model="audience"
@@ -55,7 +55,7 @@ const formatted = computed(() =>
               <span class="sim__output-period">por mês</span>
             </div>
             <p class="sim__disclaimer">
-              Estimativa conservadora baseada em R$8/mil seguidores. Varia por nicho e engajamento.
+              Estimativa conservadora baseada em engajamento médio. Varia por nicho e região.
             </p>
           </div>
         </div>

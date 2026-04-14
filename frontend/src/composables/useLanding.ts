@@ -5,11 +5,9 @@ export interface SectionData {
   type: string;
   enabled: boolean;
   order: number;
-  data: Record<string, string | number | boolean | string[]>;
+  data: Record<string, string>;
 }
 
-// Fallback padrão — espelha exatamente o seed do backend.
-// Atualizar aqui sempre que o seed mudar.
 const FALLBACK_SECTIONS: SectionData[] = [
   {
     type: "hero",
@@ -42,7 +40,7 @@ const FALLBACK_SECTIONS: SectionData[] = [
   },
   {
     type: "social_proof",
-    enabled: false, // ativar quando tiver dados reais
+    enabled: false,
     order: 5,
     data: {},
   },
