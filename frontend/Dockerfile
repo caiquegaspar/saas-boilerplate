@@ -4,8 +4,8 @@ WORKDIR /app
 
 RUN corepack enable
 
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+COPY package.json ./
+RUN pnpm install
 
 # ─── Stage 2: build ──────────────────────────────────────────────────────────
 FROM node:22-alpine AS builder
@@ -16,7 +16,6 @@ RUN corepack enable
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# VITE_API_URL é injetada em build time — o frontend precisa saber onde está a API
 ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
 
@@ -27,7 +26,6 @@ FROM nginx:1.27-alpine AS production
 
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Configuração mínima do nginx interno do container (SPA routing)
 RUN printf 'server {\n\
     listen 80;\n\
     root /usr/share/nginx/html;\n\
