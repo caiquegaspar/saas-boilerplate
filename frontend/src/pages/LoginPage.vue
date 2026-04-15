@@ -30,13 +30,13 @@ async function submit() {
     <div class="login__card">
       <div class="login__header">
         <span class="login__logo">NEXUS</span>
-        <h1 class="login__title">Acesso admin</h1>
-        <p class="login__sub">Área restrita. Use suas credenciais de acesso.</p>
+        <h1 class="login__title">Admin access</h1>
+        <p class="login__sub">Restricted area. Use your access credentials.</p>
       </div>
 
       <form @submit.prevent="submit" class="login__form">
         <div class="field">
-          <label class="field__label" for="email">E-mail</label>
+          <label class="field__label" for="email">Email</label>
           <input
             id="email"
             v-model="email"
@@ -49,7 +49,7 @@ async function submit() {
         </div>
 
         <div class="field">
-          <label class="field__label" for="password">Senha</label>
+          <label class="field__label" for="password">Password</label>
           <input
             id="password"
             v-model="password"
@@ -64,7 +64,7 @@ async function submit() {
         <p v-if="error" class="login__error">{{ error }}</p>
 
         <button type="submit" :disabled="loading" class="login__btn">
-          {{ loading ? "Entrando…" : "Entrar no sistema" }}
+          {{ loading ? "Signing in…" : "Sign in to the system" }}
         </button>
       </form>
     </div>

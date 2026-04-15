@@ -1,13 +1,18 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
+    label?: string;
     headline?: string;
+    sub?: string;
     cta?: string;
+    stat1Value?: string;
+    stat1Label?: string;
+    stat2Value?: string;
+    stat2Label?: string;
+    stat3Value?: string;
+    stat3Label?: string;
   }>(),
-  {
-    headline: "Pronto para operar\ncom dados reais?",
-    cta: "Iniciar operação",
-  },
+  {},
 );
 </script>
 
@@ -16,12 +21,14 @@ withDefaults(
     <div class="container">
       <div class="final__inner">
         <div class="final__content">
-          <span class="label">Acesso</span>
-          <h2 class="final__headline">{{ headline }}</h2>
-          <p class="final__sub">
-            Vagas limitadas. A plataforma opera com capacidade controlada para garantir qualidade de
-            dados e resultado para cada creator.
-          </p>
+          <span class="label">{{ label }}</span>
+          <h2 class="final__headline">
+            <template v-for="(line, i) in (headline || '').split('\n')" :key="i">
+              {{ line }}
+              <br v-if="i < (headline || '').split('\n').length - 1" />
+            </template>
+          </h2>
+          <p class="final__sub">{{ sub }}</p>
           <a href="/cadastro" class="final__cta">
             {{ cta }}
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -35,21 +42,20 @@ withDefaults(
             </svg>
           </a>
         </div>
-
         <div class="final__side">
           <div class="final__stat">
-            <span class="final__stat-value">22 dias</span>
-            <span class="final__stat-label">para estar operando</span>
+            <span class="final__stat-value">{{ stat1Value }}</span>
+            <span class="final__stat-label">{{ stat1Label }}</span>
           </div>
           <div class="final__sep" />
           <div class="final__stat">
-            <span class="final__stat-value">100%</span>
-            <span class="final__stat-label">orientado a dados reais</span>
+            <span class="final__stat-value">{{ stat2Value }}</span>
+            <span class="final__stat-label">{{ stat2Label }}</span>
           </div>
           <div class="final__sep" />
           <div class="final__stat">
-            <span class="final__stat-value">Zero</span>
-            <span class="final__stat-label">achismo envolvido</span>
+            <span class="final__stat-value">{{ stat3Value }}</span>
+            <span class="final__stat-label">{{ stat3Label }}</span>
           </div>
         </div>
       </div>

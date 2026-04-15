@@ -23,11 +23,11 @@ onMounted(() => {
   <div class="thankyou">
     <div class="thankyou__content">
       <div class="thankyou__icon">✓</div>
-      <h1 class="thankyou__title">Cadastro realizado!</h1>
+      <h1 class="thankyou__title">Registration successful!</h1>
       <p class="thankyou__sub">
-        Em breve você vai receber mais informações por e-mail. Fique de olho na caixa de entrada.
+        You will receive more information via email shortly. Keep an eye on your inbox.
       </p>
-      <a href="/" class="thankyou__back">Voltar ao início</a>
+      <a href="/" class="thankyou__back">Back to Home</a>
     </div>
   </div>
 </template>

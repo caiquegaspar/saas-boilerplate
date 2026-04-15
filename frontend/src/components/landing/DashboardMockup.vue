@@ -1,13 +1,26 @@
 <script setup lang="ts">
-// Mockup estático do dashboard — prova implícita de que o produto existe.
-// Mostra a interface do painel admin com dados plausíveis.
-// Nenhum dado real é exibido aqui.
+withDefaults(
+  defineProps<{
+    label?: string;
+    title?: string;
+    sub?: string;
+    stat1Value?: string;
+    stat1Delta?: string;
+    stat2Value?: string;
+    stat2Delta?: string;
+    stat3Value?: string;
+    stat3Delta?: string;
+    stat4Value?: string;
+    stat4Delta?: string;
+  }>(),
+  {},
+);
 
 const rows = [
-  { name: "Ana Rodrigues", niche: "fitness", conv: "142" },
-  { name: "Lucas Melo", niche: "finanças", conv: "118" },
-  { name: "Carol Dias", niche: "tecnologia", conv: "97" },
-  { name: "Pedro Costa", niche: "educação", conv: "84" },
+  { name: "Ana Rodrigues", niche: "Fitness", conv: "142" },
+  { name: "Lucas Melo", niche: "Finance", conv: "118" },
+  { name: "Carol Dias", niche: "Technology", conv: "97" },
+  { name: "Pedro Costa", niche: "Education", conv: "84" },
 ];
 </script>
 
@@ -15,11 +28,9 @@ const rows = [
   <section class="mockup-section">
     <div class="container">
       <div class="mockup-section__header">
-        <span class="label">Painel de controle</span>
-        <h2 class="mockup-section__title">Seus dados, em tempo real</h2>
-        <p class="mockup-section__sub">
-          Cada clique, cada visualização, cada conversão — registrado e analisado.
-        </p>
+        <span class="label">{{ label || "Control Panel" }}</span>
+        <h2 class="mockup-section__title">{{ title || "Your data, in real-time" }}</h2>
+        <p class="mockup-section__sub">{{ sub }}</p>
       </div>
 
       <div class="mockup">
@@ -31,7 +42,7 @@ const rows = [
             <span class="mockup__page">Dashboard</span>
           </div>
           <div class="mockup__topbar-right">
-            <span class="mockup__badge">Ao vivo</span>
+            <span class="mockup__badge">Live</span>
           </div>
         </div>
 
@@ -40,7 +51,7 @@ const rows = [
           <nav class="mockup__sidebar">
             <div class="mockup__nav-item mockup__nav-item--active">
               <div class="mockup__nav-icon" />
-              <span>Visão geral</span>
+              <span>Overview</span>
             </div>
             <div class="mockup__nav-item">
               <div class="mockup__nav-icon" />
@@ -52,7 +63,7 @@ const rows = [
             </div>
             <div class="mockup__nav-item">
               <div class="mockup__nav-icon" />
-              <span>Conversões</span>
+              <span>Conversions</span>
             </div>
           </nav>
 
@@ -60,61 +71,69 @@ const rows = [
           <main class="mockup__content">
             <div class="mockup__cards">
               <div class="mockup__card">
-                <span class="mockup__card-label">Creators ativos</span>
-                <span class="mockup__card-value">287</span>
-                <span class="mockup__card-delta mockup__card-delta--up">+12 esta semana</span>
+                <span class="mockup__card-label">Active creators</span>
+                <span class="mockup__card-value">{{ stat1Value || "287" }}</span>
+                <span class="mockup__card-delta mockup__card-delta--up">
+                  {{ stat1Delta || "+12 this week" }}
+                </span>
               </div>
               <div class="mockup__card">
-                <span class="mockup__card-label">Visualizações</span>
-                <span class="mockup__card-value">14.3k</span>
-                <span class="mockup__card-delta mockup__card-delta--up">+8.4%</span>
+                <span class="mockup__card-label">Views</span>
+                <span class="mockup__card-value">{{ stat2Value || "14.3k" }}</span>
+                <span class="mockup__card-delta mockup__card-delta--up">
+                  {{ stat2Delta || "+8.4%" }}
+                </span>
               </div>
               <div class="mockup__card">
-                <span class="mockup__card-label">Conversões</span>
-                <span class="mockup__card-value">3.291</span>
-                <span class="mockup__card-delta mockup__card-delta--up">+23%</span>
+                <span class="mockup__card-label">Conversions</span>
+                <span class="mockup__card-value">{{ stat3Value || "3,291" }}</span>
+                <span class="mockup__card-delta mockup__card-delta--up">
+                  {{ stat3Delta || "+23%" }}
+                </span>
               </div>
               <div class="mockup__card mockup__card--accent">
-                <span class="mockup__card-label">Taxa de conversão</span>
-                <span class="mockup__card-value">23.0%</span>
-                <span class="mockup__card-delta mockup__card-delta--up">↑ acima da média</span>
+                <span class="mockup__card-label">Conversion rate</span>
+                <span class="mockup__card-value">{{ stat4Value || "23.0%" }}</span>
+                <span class="mockup__card-delta mockup__card-delta--up">
+                  {{ stat4Delta || "↑ above average" }}
+                </span>
               </div>
             </div>
 
             <div class="mockup__row">
               <div class="mockup__chart">
                 <div class="mockup__chart-header">
-                  <span class="mockup__chart-title">Conversões por dia</span>
-                  <span class="mockup__chart-range">Últimos 7 dias</span>
+                  <span class="mockup__chart-title">Conversions per day</span>
+                  <span class="mockup__chart-range">Last 7 days</span>
                 </div>
                 <div class="mockup__bars">
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 45%" />
-                    <span class="mockup__bar-label">Seg</span>
+                    <span class="mockup__bar-label">Mon</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 62%" />
-                    <span class="mockup__bar-label">Ter</span>
+                    <span class="mockup__bar-label">Tue</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 38%" />
-                    <span class="mockup__bar-label">Qua</span>
+                    <span class="mockup__bar-label">Wed</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 78%" />
-                    <span class="mockup__bar-label">Qui</span>
+                    <span class="mockup__bar-label">Thu</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar mockup__bar--accent" style="height: 91%" />
-                    <span class="mockup__bar-label">Sex</span>
+                    <span class="mockup__bar-label">Fri</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 54%" />
-                    <span class="mockup__bar-label">Sáb</span>
+                    <span class="mockup__bar-label">Sat</span>
                   </div>
                   <div class="mockup__bar-col">
                     <div class="mockup__bar" style="height: 67%" />
-                    <span class="mockup__bar-label">Dom</span>
+                    <span class="mockup__bar-label">Sun</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +155,7 @@ const rows = [
       </div>
 
       <p class="mockup-section__caption">
-        Dados fictícios para fins ilustrativos. Sua operação real aparece aqui.
+        Mock data for illustrative purposes. Your real operation appears here.
       </p>
     </div>
   </section>

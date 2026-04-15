@@ -1,36 +1,40 @@
 <script setup lang="ts">
 withDefaults(
   defineProps<{
+    eyebrow?: string;
+    status?: string;
     headline?: string;
     subheadline?: string;
     cta?: string;
+    note?: string;
+    metric1Value?: string;
+    metric1Label?: string;
+    metric2Value?: string;
+    metric2Label?: string;
+    metric3Value?: string;
+    metric3Label?: string;
   }>(),
   {
-    headline: "Monetização de audiência.\nCom dados reais.",
-    subheadline:
-      "Uma infraestrutura para creators que querem operar com precisão, não com achismo.",
-    cta: "Iniciar operação",
+    headline: "Audience monetization.\nWith real data.",
+    cta: "Start Operation",
   },
 );
 </script>
 
 <template>
   <section class="hero">
-    <!-- Grade de fundo decorativa -->
     <div class="hero__grid" aria-hidden="true" />
-
     <div class="container hero__container">
       <div class="hero__eyebrow">
-        <span class="label">Sistema de monetização</span>
+        <span class="label">{{ eyebrow || "Monetization System" }}</span>
         <span class="hero__status">
-          <span class="hero__dot" />
-          Acesso restrito
-        </span>
+          <span class="hero__dot" />{{ status || "Restricted Access" }}</span
+        >
       </div>
 
       <h1 class="hero__headline">
-        <template v-for="(line, i) in headline.split('\n')" :key="i">
-          {{ line }}<br v-if="i < headline.split('\n').length - 1" />
+        <template v-for="(line, i) in (headline || '').split('\n')" :key="i">
+          {{ line }}<br v-if="i < (headline || '').split('\n').length - 1" />
         </template>
       </h1>
 
@@ -49,24 +53,23 @@ withDefaults(
             />
           </svg>
         </a>
-        <span class="hero__note">Vagas limitadas para esta fase</span>
+        <span class="hero__note">{{ note }}</span>
       </div>
 
-      <!-- Métricas de prova -->
       <div class="hero__metrics">
         <div class="hero__metric">
-          <span class="hero__metric-value">287</span>
-          <span class="hero__metric-label">creators ativos</span>
+          <span class="hero__metric-value">{{ metric1Value }}</span>
+          <span class="hero__metric-label">{{ metric1Label }}</span>
         </div>
         <div class="hero__metric-sep" />
         <div class="hero__metric">
-          <span class="hero__metric-value">23%</span>
-          <span class="hero__metric-label">taxa de conversão média</span>
+          <span class="hero__metric-value">{{ metric2Value }}</span>
+          <span class="hero__metric-label">{{ metric2Label }}</span>
         </div>
         <div class="hero__metric-sep" />
         <div class="hero__metric">
-          <span class="hero__metric-value">R$8/k</span>
-          <span class="hero__metric-label">receita por mil seguidores</span>
+          <span class="hero__metric-value">{{ metric3Value }}</span>
+          <span class="hero__metric-label">{{ metric3Label }}</span>
         </div>
       </div>
     </div>
@@ -83,7 +86,6 @@ withDefaults(
   overflow: hidden;
 }
 
-/* Grade de fundo */
 .hero__grid {
   position: absolute;
   inset: 0;

@@ -1,5 +1,17 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
+withDefaults(
+  defineProps<{
+    label?: string;
+    title?: string;
+    desc?: string;
+    audienceLabel?: string;
+    revenueLabel?: string;
+    periodLabel?: string;
+    disclaimer?: string;
+  }>(),
+  {},
+);
 
 const audience = ref(50000);
 
@@ -7,7 +19,6 @@ const estimated = computed(() => {
   const base = Math.floor((audience.value / 1000) * 2);
   return base.toLocaleString("en-US", { style: "currency", currency: "USD" });
 });
-
 const formatted = computed(() =>
   audience.value >= 1000 ? (audience.value / 1000).toFixed(0) + "k" : audience.value.toString(),
 );
@@ -18,19 +29,20 @@ const formatted = computed(() =>
     <div class="container">
       <div class="sim__inner">
         <div class="sim__left">
-          <span class="label">Projeção</span>
-          <!-- white-space: pre-line interpreta \n como quebra de linha -->
-          <h2 class="sim__title">Quanto vale{{ "\n" }}a sua audiência?</h2>
-          <p class="sim__desc">
-            Ajuste o tamanho da sua base. O sistema calcula a receita potencial com base em dados
-            reais de conversão.
-          </p>
+          <span class="label">{{ label }}</span>
+          <h2 class="sim__title">
+            <template v-for="(line, i) in (title || '').split('\n')" :key="i">
+              {{ line }}
+              <br v-if="i < (title || '').split('\n').length - 1" />
+            </template>
+          </h2>
+          <p class="sim__desc">{{ desc }}</p>
         </div>
 
         <div class="sim__right">
           <div class="sim__control">
             <div class="sim__control-header">
-              <span class="sim__audience-label">Audiência (Seguidores)</span>
+              <span class="sim__audience-label">{{ audienceLabel }}</span>
               <span class="sim__audience-value">{{ formatted }}</span>
             </div>
             <input
@@ -50,13 +62,11 @@ const formatted = computed(() =>
 
           <div class="sim__output">
             <div class="sim__output-main">
-              <span class="sim__output-label">Receita potencial</span>
+              <span class="sim__output-label">{{ revenueLabel }}</span>
               <span class="sim__output-value">{{ estimated }}</span>
-              <span class="sim__output-period">por mês</span>
+              <span class="sim__output-period">{{ periodLabel }}</span>
             </div>
-            <p class="sim__disclaimer">
-              Estimativa conservadora baseada em engajamento médio. Varia por nicho e região.
-            </p>
+            <p class="sim__disclaimer">{{ disclaimer }}</p>
           </div>
         </div>
       </div>

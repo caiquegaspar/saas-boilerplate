@@ -1,41 +1,50 @@
 <script setup lang="ts">
-const steps = [
-  {
-    number: "01",
-    title: "Cadastre-se",
-    description:
-      "Preencha o diagnóstico. Cada campo é um dado que o sistema usa para calibrar sua operação.",
-  },
-  {
-    number: "02",
-    title: "Receba seu link",
-    description: "Um link rastreável único é gerado. A partir daqui, nenhum clique se perde.",
-  },
-  {
-    number: "03",
-    title: "Execute com dados",
-    description:
-      "Veja em tempo real o que converte, de onde vem, e onde está o dinheiro da sua audiência.",
-  },
-];
+withDefaults(
+  defineProps<{
+    label?: string;
+    title?: string;
+    step1Title?: string;
+    step1Desc?: string;
+    step2Title?: string;
+    step2Desc?: string;
+    step3Title?: string;
+    step3Desc?: string;
+  }>(),
+  {},
+);
 </script>
 
 <template>
   <section class="how">
     <div class="container">
       <div class="how__header">
-        <span class="label">Processo</span>
-        <h2 class="how__title">Três etapas. Zero achismo.</h2>
+        <span class="label">{{ label }}</span>
+        <h2 class="how__title">{{ title }}</h2>
       </div>
 
       <div class="how__steps">
-        <div v-for="(step, i) in steps" :key="step.number" class="how__step">
+        <div class="how__step">
           <div class="how__step-header">
-            <span class="how__number">{{ step.number }}</span>
-            <div class="how__line" v-if="i < steps.length - 1" />
+            <span class="how__number">01</span>
+            <div class="how__line" />
           </div>
-          <h3 class="how__step-title">{{ step.title }}</h3>
-          <p class="how__step-desc">{{ step.description }}</p>
+          <h3 class="how__step-title">{{ step1Title }}</h3>
+          <p class="how__step-desc">{{ step1Desc }}</p>
+        </div>
+        <div class="how__step">
+          <div class="how__step-header">
+            <span class="how__number">02</span>
+            <div class="how__line" />
+          </div>
+          <h3 class="how__step-title">{{ step2Title }}</h3>
+          <p class="how__step-desc">{{ step2Desc }}</p>
+        </div>
+        <div class="how__step">
+          <div class="how__step-header">
+            <span class="how__number">03</span>
+          </div>
+          <h3 class="how__step-title">{{ step3Title }}</h3>
+          <p class="how__step-desc">{{ step3Desc }}</p>
         </div>
       </div>
     </div>

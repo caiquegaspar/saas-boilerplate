@@ -87,7 +87,7 @@ onMounted(async () => {
           :class="{ 'admin__tab--active': activeTab === 'overview' }"
           @click="activeTab = 'overview'"
         >
-          Visão geral
+          Overview
         </button>
         <button
           class="admin__tab"
@@ -101,57 +101,57 @@ onMounted(async () => {
           :class="{ 'admin__tab--active': activeTab === 'utm' }"
           @click="activeTab = 'utm'"
         >
-          Origens
+          Sources
         </button>
         <button
           class="admin__tab"
           :class="{ 'admin__tab--active': activeTab === 'cms' }"
           @click="activeTab = 'cms'"
         >
-          Editor do Site
+          Site Editor
         </button>
       </nav>
-      <button class="admin__logout" @click="logout">Sair</button>
+      <button class="admin__logout" @click="logout">Log out</button>
     </header>
 
     <main class="admin__main">
       <section v-if="activeTab === 'overview'">
-        <div v-if="admin.loading" class="admin__loading">Carregando…</div>
+        <div v-if="admin.loading" class="admin__loading">Loading…</div>
         <p v-else-if="admin.error" class="admin__error">{{ admin.error }}</p>
 
         <template v-else>
           <div class="admin__section-label">
-            <span class="label">Métricas gerais</span>
+            <span class="label">General metrics</span>
           </div>
 
           <div class="overview-cards">
             <div class="overview-card">
               <span class="overview-card__value">{{ admin.overview?.totalCreators ?? 0 }}</span>
-              <span class="overview-card__label">Creators cadastrados</span>
+              <span class="overview-card__label">Registered creators</span>
             </div>
             <div class="overview-card">
               <span class="overview-card__value">{{ admin.overview?.totalViews ?? 0 }}</span>
-              <span class="overview-card__label">Visualizações</span>
+              <span class="overview-card__label">Views</span>
             </div>
             <div class="overview-card">
               <span class="overview-card__value">{{ admin.overview?.totalFormStarts ?? 0 }}</span>
-              <span class="overview-card__label">Formulários iniciados</span>
+              <span class="overview-card__label">Forms started</span>
             </div>
             <div class="overview-card">
               <span class="overview-card__value">{{ admin.overview?.totalConversions ?? 0 }}</span>
-              <span class="overview-card__label">Conversões</span>
+              <span class="overview-card__label">Conversions</span>
             </div>
             <div class="overview-card overview-card--accent">
-              <span class="overview-card__value">{{
-                formatPct(admin.overview?.conversionRate)
-              }}</span>
-              <span class="overview-card__label">Taxa de conversão</span>
-              <span class="overview-card__sub">views → cadastros</span>
+              <span class="overview-card__value">
+                {{ formatPct(admin.overview?.conversionRate) }}
+              </span>
+              <span class="overview-card__label">Conversion rate</span>
+              <span class="overview-card__sub">views → sign-ups</span>
             </div>
           </div>
 
           <div class="admin__section-label" style="margin-top: 2.5rem">
-            <span class="label">Funil de conversão</span>
+            <span class="label">Conversion funnel</span>
           </div>
 
           <div class="funnel">
@@ -160,7 +160,7 @@ onMounted(async () => {
                 <div class="funnel__bar funnel__bar--full" />
               </div>
               <div class="funnel__info">
-                <span class="funnel__label">Visualizações</span>
+                <span class="funnel__label">Views</span>
                 <span class="funnel__value">{{ admin.overview?.totalViews ?? 0 }}</span>
               </div>
             </div>
@@ -178,7 +178,7 @@ onMounted(async () => {
                 />
               </div>
               <div class="funnel__info">
-                <span class="funnel__label">Formulários iniciados</span>
+                <span class="funnel__label">Forms started</span>
                 <span class="funnel__value">{{ admin.overview?.totalFormStarts ?? 0 }}</span>
               </div>
             </div>
@@ -196,7 +196,7 @@ onMounted(async () => {
                 />
               </div>
               <div class="funnel__info">
-                <span class="funnel__label">Conversões</span>
+                <span class="funnel__label">Conversions</span>
                 <span class="funnel__value">{{ admin.overview?.totalConversions ?? 0 }}</span>
               </div>
             </div>
@@ -205,29 +205,29 @@ onMounted(async () => {
       </section>
 
       <section v-else-if="activeTab === 'creators'">
-        <div v-if="admin.loading" class="admin__loading">Carregando…</div>
+        <div v-if="admin.loading" class="admin__loading">Loading…</div>
         <p v-else-if="admin.error" class="admin__error">{{ admin.error }}</p>
 
         <template v-else>
           <div class="admin__section-label">
-            <span class="label">{{ admin.creators.length }} creators cadastrados</span>
+            <span class="label">{{ admin.creators.length }} registered creators</span>
           </div>
 
           <div v-if="admin.creators.length === 0" class="admin__empty">
-            Nenhum creator cadastrado ainda.
+            No creators registered yet.
           </div>
 
           <div v-else class="table-wrap">
             <table class="table">
               <thead>
                 <tr>
-                  <th>Nome</th>
-                  <th>E-mail</th>
-                  <th>Nicho</th>
-                  <th>Plataforma</th>
-                  <th>Audiência</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Niche</th>
+                  <th>Platform</th>
+                  <th>Audience</th>
                   <th>Status</th>
-                  <th>Link rastreável</th>
+                  <th>Trackable link</th>
                 </tr>
               </thead>
               <tbody>
@@ -237,7 +237,7 @@ onMounted(async () => {
                   <td>{{ creator.niche ?? "—" }}</td>
                   <td>{{ creator.platform ?? "—" }}</td>
                   <td>
-                    {{ creator.audience?.toLocaleString("pt-BR") ?? "—" }}
+                    {{ creator.audience?.toLocaleString("en-US") ?? "—" }}
                   </td>
                   <td>
                     <span class="badge" :class="`badge--${creator.status}`">
@@ -246,7 +246,7 @@ onMounted(async () => {
                   </td>
                   <td>
                     <button class="btn-copy" @click="copy(refLink(creator.refCode))">
-                      {{ copied ? "✓ Copiado" : "Copiar link" }}
+                      {{ copied ? "✓ Copied" : "Copy link" }}
                     </button>
                   </td>
                 </tr>
@@ -257,30 +257,30 @@ onMounted(async () => {
       </section>
 
       <section v-else-if="activeTab === 'utm'">
-        <div v-if="utmLoading" class="admin__loading">Carregando…</div>
+        <div v-if="utmLoading" class="admin__loading">Loading…</div>
         <p v-else-if="utmError" class="admin__error">{{ utmError }}</p>
 
         <template v-else>
           <div class="admin__section-label">
-            <span class="label">Dados por origem de tráfego</span>
+            <span class="label">Traffic source data</span>
           </div>
 
           <div v-if="utmData.length === 0" class="admin__empty">
-            Nenhum dado de origem disponível ainda.<br />
-            Acesse a landing com parâmetros UTM para começar a coletar.
+            No source data available yet.<br />
+            Visit the landing page with UTM parameters to start collecting data.
           </div>
 
           <div v-else class="table-wrap">
             <table class="table">
               <thead>
                 <tr>
-                  <th>Origem</th>
-                  <th>Mídia</th>
-                  <th>Campanha</th>
+                  <th>Source</th>
+                  <th>Medium</th>
+                  <th>Campaign</th>
                   <th>Views</th>
                   <th>Form starts</th>
-                  <th>Conversões</th>
-                  <th>Taxa</th>
+                  <th>Conversions</th>
+                  <th>Rate</th>
                 </tr>
               </thead>
               <tbody>
@@ -307,17 +307,17 @@ onMounted(async () => {
           </div>
 
           <p class="admin__footnote">
-            Taxa de conversão = conversões / visualizações. Ordenado por conversões.
+            Conversion rate = conversions / views. Sorted by conversions.
           </p>
         </template>
       </section>
 
       <section v-else-if="activeTab === 'cms'">
         <div class="admin__section-label">
-          <span class="label">Editor do Site</span>
+          <span class="label">Site Editor</span>
         </div>
         <p class="admin__sub" style="margin-bottom: 2rem">
-          Edite os textos da página inicial. As alterações vão ao ar imediatamente ao salvar.
+          Edit the homepage texts. Changes go live immediately after saving.
         </p>
 
         <div v-if="landingConfig" style="display: flex; flex-direction: column; gap: 2rem">
@@ -335,18 +335,16 @@ onMounted(async () => {
               "
             >
               <h3 style="font-weight: bold; text-transform: uppercase">
-                Seção: {{ section.type }}
+                Section: {{ section.type }}
               </h3>
               <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer">
-                <input type="checkbox" v-model="section.enabled" /> Mostrar no site
+                <input type="checkbox" v-model="section.enabled" /> Show on site
               </label>
             </div>
 
-            <!-- Gera um campo de texto dinâmico para cada chave de "data" -->
             <div v-if="section.data" style="display: flex; flex-direction: column; gap: 1rem">
               <div v-for="(val, key) in section.data" :key="key" class="field">
                 <label class="field__label">{{ key }}</label>
-                <!-- Se for string, renderiza textarea. Senão (boolean), não faz nada. -->
                 <textarea
                   v-if="typeof val === 'string'"
                   v-model="section.data[key]"
@@ -364,7 +362,7 @@ onMounted(async () => {
             style="align-self: flex-start"
             :disabled="isSavingCms"
           >
-            {{ isSavingCms ? "Salvando..." : "Salvar Alterações no Site" }}
+            {{ isSavingCms ? "Saving..." : "Save Site Changes" }}
           </button>
         </div>
       </section>

@@ -1,38 +1,33 @@
 <script setup lang="ts">
-// Dados plausíveis — formato de dado, não de promessa.
-// Quando tiver dados reais, substituir pelos valores reais do banco.
-// Habilitar a seção via CMS: no seed, mudar "social_proof" para enabled: true.
-
 withDefaults(
   defineProps<{
-    creatorsCount?: number;
+    title?: string;
+    creatorsCount?: string;
+    countLabel?: string;
     conversionRate?: string;
+    rateLabel?: string;
     topNiche?: string;
+    nicheLabel?: string;
   }>(),
-  {
-    creatorsCount: 287,
-    conversionRate: "23%",
-    topNiche: "fitness",
-  },
+  {},
 );
 </script>
 
 <template>
   <section class="proof">
-    <h2 class="proof__title">Creators já na plataforma</h2>
-
+    <h2 class="proof__title">{{ title }}</h2>
     <div class="proof__stats">
       <div class="proof__stat">
         <span class="proof__value">{{ creatorsCount }}</span>
-        <span class="proof__label">creators cadastrados</span>
+        <span class="proof__label">{{ countLabel }}</span>
       </div>
       <div class="proof__stat">
         <span class="proof__value">{{ conversionRate }}</span>
-        <span class="proof__label">taxa de conversão média</span>
+        <span class="proof__label">{{ rateLabel }}</span>
       </div>
       <div class="proof__stat">
         <span class="proof__value">{{ topNiche }}</span>
-        <span class="proof__label">nicho com maior performance</span>
+        <span class="proof__label">{{ nicheLabel }}</span>
       </div>
     </div>
   </section>

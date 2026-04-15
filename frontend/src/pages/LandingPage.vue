@@ -29,7 +29,7 @@ function resolveSection(type: string) {
 </script>
 
 <template>
-  <div v-if="loading" class="landing-loading" aria-label="Carregando">
+  <div v-if="loading" class="landing-loading" aria-label="Loading...">
     <div class="landing-loading__bar" />
   </div>
 
