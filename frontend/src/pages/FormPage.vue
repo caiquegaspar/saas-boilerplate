@@ -10,7 +10,7 @@ useTracking();
 const router = useRouter();
 const form = useFormStore();
 
-const FORM_START_KEY = "nexus_form_start_sent";
+const FORM_START_KEY = "app_form_start_sent";
 const platforms = ["Instagram", "YouTube", "TikTok", "Twitter/X", "LinkedIn", "Other"];
 const niches = [
   "Fitness",
@@ -113,7 +113,7 @@ onMounted(() => {
 <template>
   <div class="form-page">
     <header class="form-page__topbar">
-      <a href="/" class="form-page__logo">NEXUS</a>
+      <a href="/" class="form-page__logo">app</a>
       <span class="form-page__topbar-step">{{ form.currentStep }}/{{ form.totalSteps }}</span>
     </header>
 
@@ -276,7 +276,7 @@ onMounted(() => {
             </div>
           </div>
           <div class="field">
-            <label class="field__label">Main goal with NEXUS</label>
+            <label class="field__label">Main goal with app</label>
             <textarea
               v-model="form.data.goal"
               class="field__textarea"

@@ -1,94 +1,95 @@
-# 🚀 NEXUS Platform
+# 🚀 Fullstack SaaS Boilerplate (Vue 3 + NestJS)
 
-> **Infraestrutura de validação de estratégias de monetização e laboratório de conversão.**
+> **A production-ready, highly scalable monorepo architecture for modern SaaS applications.**
 
-O **NEXUS** não é apenas uma landing page — é um ecossistema orientado a dados projetado para capturar comportamento, rastrear origens de tráfego com precisão (UTMs e Ref Codes) e identificar padrões de conversão. Construído sob uma arquitetura de Monorepo, ele divide responsabilidades claras entre um _Frontend reativo_ e um _Backend robusto de ingestão de eventos_.
+This repository serves as a robust foundational boilerplate for building data-driven platforms. It is designed with a strict focus on **end-to-end type safety**, clean architecture, and developer experience (DX).
 
-📚 **Para um mergulho profundo nas decisões técnicas e estruturais, consulte nosso[Manual de Arquitetura](./ARQUITETURA.md).**
-
----
-
-## 💻 Tech Stack
-
-A stack foi escolhida com foco em **Type-Safety de ponta a ponta**, performance e escalabilidade.
-
-- **Frontend:** Vue 3 (Composition API) + Vite + Pinia + Tailwind CSS v4
-- **Backend:** NestJS (v11) + Prisma ORM (v7+) + JWT Auth
-- **Infraestrutura:** PostgreSQL 16 + pnpm Workspaces + Docker & Docker Compose
+Built to scale, it separates concerns cleanly between a reactive frontend and a heavy-lifting backend, fully containerized for seamless deployment.
 
 ---
 
-## 🛠️ Quick Start (Setup Local)
+## 💻 Tech Stack & Architecture
 
-A arquitetura do projeto permite que você rode todo o ecossistema a partir da raiz, sem precisar navegar entre as pastas.
+### Core Infrastructure
 
-### 1. Pré-requisitos
+- **Architecture:** Monorepo using `pnpm workspaces`
+- **Containerization:** Docker & Docker Compose (Dev & Prod optimized)
+- **CI/CD:** GitHub Actions (Automated Linting, Type-checking & Builds)
+- **Proxy/Web Server:** Nginx with Let's Encrypt SSL automated routing
 
-- **Node.js** (v20 LTS ou superior)
-- **pnpm** (v9 ou superior)
-- **Docker** rodando na máquina
+### 🌐 Frontend (SPA)
 
-### 2. Instalação e Variáveis de Ambiente
+- **Framework:** Vue 3 (Composition API) + Vite
+- **Language:** TypeScript (Strict Mode)
+- **State Management:** Pinia
+- **Styling:** Tailwind CSS v4
+- **Form Validation:** VeeValidate + Zod
+- **Features:** Built-in Headless CMS rendering, progressive form collection, routing guards.
 
-Clone o repositório, instale as dependências e configure os ambientes:
+### ⚙️ Backend (REST API)
+
+- **Framework:** NestJS (v11)
+- **Language:** TypeScript (Strict Mode)
+- **Database:** PostgreSQL 16
+- **ORM:** Prisma v7+ (using native `@prisma/adapter-pg`)
+- **Authentication:** JWT + Passport + Bcrypt
+- **Features:** Automated DB aggregation queries (`groupBy`), event tracking engine, automated daily backups via Cron.
+
+---
+
+## ⚡ Key Features
+
+- **1-Click Developer Onboarding:** A unified `pnpm run setup` command provisions the database, runs migrations, generates typings, and seeds the initial data.
+- **Headless CMS Engine:** The frontend is completely data-driven. Copy, sections, and values are injected via the database, editable through a protected Admin Dashboard without triggering a redeploy.
+- **Fail-Safe Event Tracking:** Custom analytics engine built to capture user journeys (Views -> Form Starts -> Conversions) with UTM parameter persistence, utilizing silent-catch mechanisms to never block the UI.
+- **Security First:** Strictly typed DTOs with `class-validator`, `.env` isolation, secure JWT cookie/bearer handling, and pre-configured database backup rotation.
+
+---
+
+## 🛠️ Quick Start (Local Development)
+
+### Prerequisites
+
+- **Node.js** (v20 LTS or higher)
+- **pnpm** (v9 or higher)
+- **Docker** running on your machine
+
+### Installation
 
 ```bash
-git clone https://github.com/Nexus-Platform-Project/nexus.git
-cd nexus
+# Clone the repository
+git clone https://github.com/your-username/saas-vue-nestjs-boilerplate.git
+cd saas-vue-nestjs-boilerplate
 
-# Instala todas as dependências do monorepo
+# Install monorepo dependencies
 pnpm install
 
-# Cria os arquivos de configuração local
+# Setup environment variables
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-### 3. Subindo a Infraestrutura e o Banco de Dados
+### Run the Ecosystem
 
-Ligue o container do PostgreSQL, gere as tipagens e popule o banco com um único comando automatizado:
+Our custom scripts handle everything from Docker orchestration to Prisma generation:
 
 ```bash
+# Start Postgres, run migrations, and seed the database
 pnpm run setup
-```
 
-### 4. Executando a Aplicação
-
-Inicie o Frontend e o Backend simultaneamente com um único comando:
-
-```bash
+# Start both Frontend and Backend concurrently
 pnpm run dev
 ```
 
-✅ **Tudo pronto!**
+✅ **You're all set!**
 
-- **Frontend (App):** `http://localhost:5173`
-- **Backend (API):** `http://localhost:3000/api`
-- **Swagger (Docs):** `http://localhost:3000/api/docs`
-- **Prisma Studio (Ver o Banco):** `pnpm run db:studio` (em um novo terminal)
-
----
-
-## 🛡️ Padrões e Boas Práticas Adotadas
-
-- **Fail-Safe Tracking:** O sistema de tracking de eventos no Frontend engole falhas silenciosamente. Um erro de rede no analytics nunca impedirá o usuário de navegar ou converter.
-- **Segurança de Senhas:** Senhas e segredos JWT nunca trafegam em plain-text. Hashes são gerados utilizando `bcrypt`.
-- **Zero 'any' Policy:** O strict mode do TypeScript está ativado em ambos os projetos para garantir segurança de tipos nos contratos entre Frontend e API.
-- **Prisma v7+:** Utilização moderna do Prisma passando a string de conexão via `Adapter` no Node, mantendo o `schema.prisma` limpo e seguro.
-
----
-
-## 🚀 Roadmap de Desenvolvimento
-
--[x] Fase 1: Base Técnica, Infraestrutura e Monorepo.
-
-- [ ] Fase 2: Sistema de conteúdo editável (CMS leve).
-- [ ] Fase 3: Formulário multi-etapas dinâmico.
-- [ ] Fase 4: Engine de Tracking.
-- [ ] Fase 5: Admin Dashboard.
+- **App:** `http://localhost:5173`
+- **API:** `http://localhost:3000/api`
+- **Swagger Docs:** `http://localhost:3000/api/docs`
+- **Prisma Studio:** `pnpm run db:studio` (in a new terminal)
 
 ---
 
 <p align="center">
-  Desenvolvido com ☕ e foco em dados por <b>Caíque Gaspar</b>.
+  Architected and maintained by <b><a href="https://github.com/caiquegaspar">Caíque Gaspar</a></b>.
 </p>

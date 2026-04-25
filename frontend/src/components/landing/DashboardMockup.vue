@@ -37,7 +37,7 @@ const rows = [
         <!-- Topbar -->
         <div class="mockup__topbar">
           <div class="mockup__topbar-left">
-            <span class="mockup__logo">NEXUS</span>
+            <span class="mockup__logo">app</span>
             <span class="mockup__sep" />
             <span class="mockup__page">Dashboard</span>
           </div>

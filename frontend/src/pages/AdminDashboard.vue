@@ -80,7 +80,7 @@ onMounted(async () => {
 <template>
   <div class="admin">
     <header class="admin__header">
-      <span class="admin__logo">NEXUS</span>
+      <span class="admin__logo">app</span>
       <nav class="admin__tabs">
         <button
           class="admin__tab"

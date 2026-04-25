@@ -3,10 +3,9 @@ import { ref, computed } from "vue";
 import api from "@/services/api";
 import type { AuthResponse } from "@/types";
 
-const TOKEN_KEY = "nexus_token";
+const TOKEN_KEY = "app_token";
 
 export const useAuthStore = defineStore("auth", () => {
-  // Restaura o token do localStorage ao recarregar a página
   const token = ref<string | null>(localStorage.getItem(TOKEN_KEY));
 
   const isAuthenticated = computed(() => !!token.value);

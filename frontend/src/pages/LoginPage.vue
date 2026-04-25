@@ -29,7 +29,7 @@ async function submit() {
   <div class="login">
     <div class="login__card">
       <div class="login__header">
-        <span class="login__logo">NEXUS</span>
+        <span class="login__logo">app</span>
         <h1 class="login__title">Admin access</h1>
         <p class="login__sub">Restricted area. Use your access credentials.</p>
       </div>
@@ -43,7 +43,7 @@ async function submit() {
             type="email"
             required
             autocomplete="email"
-            placeholder="admin@nexus.com"
+            placeholder="admin@app.com"
             class="field__input"
           />
         </div>

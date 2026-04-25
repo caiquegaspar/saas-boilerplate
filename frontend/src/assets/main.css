@@ -1,10 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
-/* ─── Sistema de design NEXUS ─────────────────────────────────────────────── */
-
 :root {
-  /* Cores base */
   --color-black: #050507;
   --color-surface: #111117;
   --color-surface-2: #1f1f2a;
@@ -12,26 +9,20 @@
   --color-border: rgba(255, 255, 255, 0.06);
   --color-border-mid: rgba(255, 255, 255, 0.12);
 
-  /* Texto */
   --color-text: #ededed;
   --color-text-muted: rgba(237, 237, 237, 0.45);
   --color-text-subtle: rgba(237, 237, 237, 0.25);
 
-  /* Cor de destaque — roxo (autoridade + inteligência) */
   --color-accent: #6d28d9;
   --color-accent-hover: #7c3aed;
   --color-accent-glow: rgba(109, 40, 217, 0.15);
   --color-accent-dim: rgba(109, 40, 217, 0.08);
 
-  /* Tipografia */
   --font: "Inter", system-ui, sans-serif;
 
-  /* Espaçamento base */
   --section-padding: clamp(5rem, 10vw, 9rem);
   --container-width: 1080px;
 }
-
-/* ─── Reset e base ─────────────────────────────────────────────────────────── */
 
 *,
 *::before,
@@ -56,8 +47,6 @@ body {
   min-height: 100vh;
 }
 
-/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
-
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -69,14 +58,10 @@ body {
   border-radius: 2px;
 }
 
-/* ─── Seleção ──────────────────────────────────────────────────────────────── */
-
 ::selection {
   background: var(--color-accent-glow);
   color: var(--color-text);
 }
-
-/* ─── Utilitários compartilhados ───────────────────────────────────────────── */
 
 .container {
   width: 100%;
@@ -92,8 +77,6 @@ body {
   text-transform: uppercase;
   color: var(--color-accent);
 }
-
-/* ─── Linha decorativa ─────────────────────────────────────────────────────── */
 
 .divider {
   width: 100%;

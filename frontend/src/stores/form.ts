@@ -3,7 +3,7 @@ import { ref, computed } from "vue";
 import { creatorService } from "@/services/creators";
 import type { CreateCreatorDto } from "@/types";
 
-const STORAGE_KEY = "nexus_form";
+const STORAGE_KEY = "app_form";
 
 export const useFormStore = defineStore("form", () => {
   const currentStep = ref(1);

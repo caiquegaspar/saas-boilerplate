@@ -3,12 +3,12 @@ import { useRoute } from "vue-router";
 import { trackingService } from "@/services/tracking";
 
 export const TRACKING_KEYS = {
-  ref: "nexus_ref",
-  utmSource: "nexus_utm_source",
-  utmMedium: "nexus_utm_medium",
-  utmCampaign: "nexus_utm_campaign",
-  utmContent: "nexus_utm_content",
-  utmTerm: "nexus_utm_term",
+  ref: "app_ref",
+  utmSource: "app_utm_source",
+  utmMedium: "app_utm_medium",
+  utmCampaign: "app_utm_campaign",
+  utmContent: "app_utm_content",
+  utmTerm: "app_utm_term",
 } as const;
 
 export function useTracking() {

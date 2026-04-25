@@ -1,6 +1,6 @@
 {
-  "name": "nexus",
-  "version": "0.0.0",
+  "name": "app",
+  "version": "0.0.1",
   "private": true,
   "scripts": {
     "dev": "docker compose up -d && concurrently --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,magenta\" \"pnpm --filter backend start:dev\" \"pnpm --filter frontend dev\"",

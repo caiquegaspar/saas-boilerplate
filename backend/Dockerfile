@@ -32,8 +32,8 @@ COPY --from=builder /app/src/generated/prisma ./src/generated/prisma
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./
 
-RUN addgroup -S nexus && adduser -S nexus -G nexus
-USER nexus
+RUN addgroup -S app && adduser -S app -G app
+USER app
 
 EXPOSE 3000
 CMD ["node", "dist/src/main.js"]
